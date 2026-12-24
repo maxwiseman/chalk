@@ -1,8 +1,8 @@
 "use client";
 
 import { Alert, AlertDescription } from "@lesson-planner/ui/components/alert";
-import { Avatar, AvatarFallback } from "@lesson-planner/ui/components/avatar";
 import { Button } from "@lesson-planner/ui/components/button";
+import { Dialog, DialogContent } from "@lesson-planner/ui/components/dialog";
 import {
 	DropdownMenu,
 	DropdownMenuContent,
@@ -14,152 +14,66 @@ import {
 	DropdownMenuSeparator,
 	DropdownMenuTrigger,
 } from "@lesson-planner/ui/components/dropdown-menu";
-import { Kbd } from "@lesson-planner/ui/components/kbd";
-import { Separator } from "@lesson-planner/ui/components/separator";
 import {
-	Sidebar,
-	SidebarContent,
-	SidebarFooter,
-	SidebarGroup,
-	SidebarGroupLabel,
-	SidebarHeader,
 	SidebarInset,
-	SidebarMenu,
-	SidebarMenuButton,
-	SidebarMenuItem,
 	SidebarProvider,
+	SidebarTrigger,
 	useSidebar,
 } from "@lesson-planner/ui/components/sidebar";
 import { TooltipProvider } from "@lesson-planner/ui/components/tooltip";
+import { cn } from "@lesson-planner/ui/lib/utils";
 import {
 	Brain,
 	ChevronDown,
-	ChevronLeft,
-	FileText,
 	GraduationCap,
-	LibraryBig,
-	ListChecks,
-	Menu as MenuIcon,
-	PanelLeftOpen,
-	Pencil,
 	Plus,
-	Settings,
 	Settings2,
+	SquarePen,
 } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { toast } from "sonner";
+import { AppSidebar } from "./app-sidebar";
 import { Thread } from "./chat";
-import { Dialog, Hint, Standards, States, SyllabusForm } from "./controls";
 import {
 	type Chat,
 	type Course,
 	emptyChat,
 	gradeName,
-	type Mode,
 	type Panel,
 	type Plan,
-	type Store,
 	states,
 } from "./data";
-import { Library, Review } from "./lessons";
-import { initialStore } from "./preview";
-import { ClassForm, Memory, Settings as Preferences } from "./settings";
+import { LessonSheet } from "./lesson-sheet";
+import { Library } from "./lessons";
+import { ClassForm, Memory, Preferences } from "./settings";
+import { Standards } from "./standards";
+import { SyllabusForm } from "./syllabus";
+import { Hint, StatePicker } from "./ui";
+import { useWorkspace, type WorkspaceProps } from "./use-workspace";
 
-type Props = {
-	account: { id: string; name: string } | null;
-	initial?: Store;
-	version: number;
-	mode: Mode;
-};
-const storage = "chalk.workspace.v1";
-
-function useWorkspace({ account, initial, version, mode }: Props) {
-	const [store, set] = useState(
-		() =>
-			initial ?? initialStore(account?.name ?? "Teacher", mode === "preview"),
-	);
-	const [ready, enable] = useState(false);
-	const revision = useRef(version);
-	const queue = useRef(Promise.resolve());
-	const [failed, fail] = useState("");
-	useEffect(() => {
-		if (!account) {
-			try {
-				const saved = (
-					mode === "guest" ? sessionStorage : localStorage
-				).getItem(storage);
-				if (saved) set(JSON.parse(saved));
-			} catch {
-				fail("Browser storage is unavailable. Changes may not persist.");
-			}
-		}
-		enable(true);
-	}, [account, mode]);
-	useEffect(() => {
-		if (!ready) return;
-		if (!account) {
-			try {
-				(mode === "guest" ? sessionStorage : localStorage).setItem(
-					storage,
-					JSON.stringify(store),
-				);
-			} catch {
-				fail("Browser storage is full. Recent changes haven’t been saved.");
-			}
-			return;
-		}
-		if ((version > 0 && initial === store) || failed) return;
-		const timer = setTimeout(() => {
-			queue.current = queue.current
-				.then(async () => {
-					const res = await fetch("/api/planner/workspace", {
-						method: "PUT",
-						headers: { "Content-Type": "application/json" },
-						body: JSON.stringify({ version: revision.current, content: store }),
-					});
-					if (res.status === 409) {
-						fail(
-							"This workspace changed in another tab. Reload before editing further.",
-						);
-						return;
-					}
-					if (!res.ok) throw Error();
-					revision.current = (await res.json()).version;
-				})
-				.catch(() =>
-					fail("Workspace sync failed. Check your connection, then retry."),
-				);
-		}, 300);
-		return () => clearTimeout(timer);
-	}, [ready, store, account, initial, failed, version, mode]);
-	return { store, set, ready, failed, retry: () => fail("") };
-}
-
-export function Workspace(props: Props) {
+export function Workspace(props: WorkspaceProps) {
 	return (
 		<TooltipProvider delay={400}>
-			<SidebarProvider className="chalk">
+			<SidebarProvider className="h-dvh min-h-0 overflow-hidden">
 				<Planner {...props} />
 			</SidebarProvider>
 		</TooltipProvider>
 	);
 }
 
-function Planner(props: Props) {
+function Planner(props: WorkspaceProps) {
 	const { store, set, ready, failed, retry } = useWorkspace(props);
 	const course =
 		store.courses.find((c) => c.id === store.current) ?? store.courses[0];
 	const chat = course.chats.find((c) => c.id === course.active) ?? course.draft;
+	// The open flags are separate so content stays put while a window closes.
 	const [panel, setPanel] = useState<Panel>(null);
+	const [panelOpen, setPanelOpen] = useState(false);
 	const [review, setReview] = useState<Plan | null>(null);
-	const {
-		open: sidebarOpen,
-		setOpenMobile: drawer,
-		isMobile,
-		toggleSidebar,
-	} = useSidebar();
+	const [reviewOpen, setReviewOpen] = useState(false);
+	const [library, setLibrary] = useState(false);
+	const { setOpenMobile: drawer, isMobile } = useSidebar();
 	const changeCourse = useCallback(
 		(fn: (c: Course) => Course) => {
 			set((s) => {
@@ -205,6 +119,7 @@ function Planner(props: Props) {
 	);
 	const start = useCallback(() => {
 		drawer(false);
+		setLibrary(false);
 		changeCourse((c) => ({
 			...c,
 			active: "",
@@ -214,10 +129,11 @@ function Planner(props: Props) {
 	useEffect(() => {
 		function hotkey(e: KeyboardEvent) {
 			if (
-				!panel &&
-				!review &&
+				!panelOpen &&
+				!reviewOpen &&
 				(e.metaKey || e.ctrlKey) &&
-				e.key.toLowerCase() === "n"
+				(e.key.toLowerCase() === "n" ||
+					(e.shiftKey && e.key.toLowerCase() === "o"))
 			) {
 				e.preventDefault();
 				start();
@@ -225,13 +141,18 @@ function Planner(props: Props) {
 		}
 		window.addEventListener("keydown", hotkey);
 		return () => window.removeEventListener("keydown", hotkey);
-	}, [start, panel, review]);
+	}, [start, panelOpen, reviewOpen]);
 	function open(p: Panel) {
 		drawer(false);
+		if (p === "library") {
+			setLibrary(true);
+			return;
+		}
 		setPanel(p);
+		setPanelOpen(true);
 	}
 	function close() {
-		setPanel(null);
+		setPanelOpen(false);
 	}
 	function saveClass(data: Course) {
 		if (data.id !== course.id) {
@@ -263,180 +184,67 @@ function Planner(props: Props) {
 				plans: t.plans.map((p) => (p.id === plan.id ? plan : p)),
 			})),
 		}));
-		setReview(null);
+		setReviewOpen(false);
 		toast.success(plan.approved ? "Lesson approved" : "Draft saved");
 	}
-	const labels = {
-		library: "Lesson library",
-		standards: states[course.state] + " standards",
-		syllabus: "Class syllabus",
-		settings: "Settings",
-		create: "New class",
-		class: "Class settings",
-		memory: "Memory",
-	};
-	const initials = store.profile.name
-		.trim()
-		.split(/\s+/)
-		.slice(0, 2)
-		.map((n) => n.slice(0, 1))
-		.join("")
-		.toUpperCase();
+	function openLesson(plan: Plan) {
+		setReview(plan);
+		setReviewOpen(true);
+	}
 	return (
 		<>
-			<Sidebar inert={!isMobile && !sidebarOpen}>
-				<SidebarHeader>
-					<div className="brand">
-						<Image
-							unoptimized
-							loading="eager"
-							src="/book.svg"
-							alt=""
-							width={33}
-							height={29}
+			<AppSidebar
+				course={course}
+				active={chat.title ? chat.id : undefined}
+				library={library}
+				name={store.profile.name}
+				mode={props.mode}
+				account={!!props.account}
+				start={start}
+				open={open}
+				select={(id) => {
+					changeCourse((c) => ({ ...c, active: id }));
+					setLibrary(false);
+					drawer(false);
+				}}
+			/>
+			<SidebarInset className="@container/main min-w-0 overflow-hidden">
+				<header className="flex h-14 shrink-0 items-center gap-0.5 px-3">
+					<Hint label="Toggle sidebar" side="bottom">
+						<SidebarTrigger
+							size="icon"
+							className="text-muted-foreground mr-0.5"
 						/>
-						Chalk
-						<Hint label={isMobile ? "Close navigation" : "Collapse sidebar"}>
-							<Button
-								size="icon"
-								variant="ghost"
-								aria-label={isMobile ? "Close navigation" : "Collapse sidebar"}
-								onClick={toggleSidebar}
-							>
-								<ChevronLeft />
-							</Button>
-						</Hint>
-					</div>
-					<nav aria-label="Class tools">
-						<SidebarMenu>
-							<SidebarMenuItem>
-								<SidebarMenuButton
-									type="button"
-									className="new-chat"
-									isActive={!chat.title}
-									onClick={start}
-								>
-									<Pencil />
-									New chat{!isMobile && <Kbd aria-hidden="true">⌘ N</Kbd>}
-								</SidebarMenuButton>
-							</SidebarMenuItem>
-							<SidebarMenuItem>
-								<SidebarMenuButton
-									type="button"
-									onClick={() => open("library")}
-								>
-									<LibraryBig />
-									Lesson library
-								</SidebarMenuButton>
-							</SidebarMenuItem>
-							<SidebarMenuItem>
-								<SidebarMenuButton
-									type="button"
-									onClick={() => open("standards")}
-								>
-									<ListChecks />
-									Standards
-								</SidebarMenuButton>
-							</SidebarMenuItem>
-							<SidebarMenuItem>
-								<SidebarMenuButton
-									type="button"
-									onClick={() => open("syllabus")}
-								>
-									<FileText />
-									Syllabus
-								</SidebarMenuButton>
-							</SidebarMenuItem>
-						</SidebarMenu>
-					</nav>
-				</SidebarHeader>
-				<SidebarContent>
-					<SidebarGroup className="recent">
-						<SidebarGroupLabel>Recent chats</SidebarGroupLabel>
-						{!course.chats.length && <p>New conversations will appear here.</p>}
-						<SidebarMenu>
-							{course.chats.map((t) => (
-								<SidebarMenuItem key={t.id}>
-									<SidebarMenuButton
-										type="button"
-										isActive={chat.id === t.id}
-										title={t.title}
-										onClick={() => {
-											changeCourse((c) => ({ ...c, active: t.id }));
-											drawer(false);
-										}}
-									>
-										<span>{t.title}</span>
-									</SidebarMenuButton>
-								</SidebarMenuItem>
-							))}
-						</SidebarMenu>
-					</SidebarGroup>
-				</SidebarContent>
-				<SidebarFooter>
-					<SidebarMenu>
-						<SidebarMenuItem>
-							<SidebarMenuButton
-								type="button"
-								className="profile"
-								onClick={() => open("settings")}
-								aria-label="Teacher settings"
-							>
-								<Avatar>
-									<AvatarFallback>{initials}</AvatarFallback>
-								</Avatar>
-								<span className="truncate">{store.profile.name}</span>
-								<Settings />
-							</SidebarMenuButton>
-						</SidebarMenuItem>
-					</SidebarMenu>
-				</SidebarFooter>
-			</Sidebar>
-			<SidebarInset>
-				<header className="top">
-					{(isMobile || !sidebarOpen) && (
-						<Hint label={isMobile ? "Open navigation" : "Show sidebar"}>
-							<Button
-								variant="ghost"
-								size="icon"
-								aria-label={isMobile ? "Open navigation" : "Show sidebar"}
-								onClick={toggleSidebar}
-							>
-								{isMobile ? <MenuIcon /> : <PanelLeftOpen />}
-							</Button>
-						</Hint>
-					)}
+					</Hint>
 					<DropdownMenu>
 						<DropdownMenuTrigger
 							render={
 								<Button
 									variant="ghost"
-									className="class-select"
-									aria-label="Switch or create class"
+									className="min-w-0"
+									aria-label={"Class, " + course.name}
 								/>
 							}
 						>
-							<GraduationCap />
+							<GraduationCap className="text-muted-foreground @max-md/main:hidden" />
 							<span className="truncate">{course.name}</span>
-							<ChevronDown />
+							<ChevronDown className="text-muted-foreground" />
 						</DropdownMenuTrigger>
-						<DropdownMenuContent
-							className="chalk-popup class-menu"
-							align="start"
-						>
+						<DropdownMenuContent className="w-64" align="start">
 							<DropdownMenuGroup>
 								<DropdownMenuLabel>My classes</DropdownMenuLabel>
 								<DropdownMenuRadioGroup
+									className="max-h-[42dvh] scrollbar-thin overflow-y-auto"
 									value={course.id}
 									onValueChange={(id) => set((s) => ({ ...s, current: id }))}
 								>
 									{store.courses.map((c) => (
 										<DropdownMenuRadioItem key={c.id} value={c.id} closeOnClick>
-											<span className="truncate">
-												{c.name}
-												<small>
+											<span className="grid min-w-0 leading-snug">
+												<span className="truncate">{c.name}</span>
+												<span className="text-muted-foreground truncate text-xs">
 													{gradeName(c.grade)} · {states[c.state]}
-												</small>
+												</span>
 											</span>
 										</DropdownMenuRadioItem>
 									))}
@@ -459,66 +267,99 @@ function Planner(props: Props) {
 							</DropdownMenuGroup>
 						</DropdownMenuContent>
 					</DropdownMenu>
-					<Separator orientation="vertical" />
-					<States
+					<StatePicker
+						compact
 						id="location"
 						state={course.state}
 						change={(state) => saveClass({ ...course, state })}
 					/>
-					{props.mode === "guest" ? (
-						<Button
-							className="sign-in"
-							nativeButton={false}
-							render={<Link href="/login" />}
-						>
-							Sign in
-						</Button>
-					) : (
-						isMobile && (
+					<div className="ml-auto flex shrink-0 items-center gap-1">
+						{isMobile && (
 							<Button
 								variant="ghost"
 								size="icon"
-								className="ml-auto"
+								className="text-muted-foreground"
 								aria-label="Start new chat"
 								onClick={start}
 							>
-								<Pencil />
+								<SquarePen />
 							</Button>
-						)
-					)}
+						)}
+						{props.mode === "guest" && (
+							<Button
+								size="sm"
+								nativeButton={false}
+								render={<Link href="/login" />}
+							>
+								Sign in
+							</Button>
+						)}
+					</div>
 				</header>
 				{failed && (
-					<Alert variant="destructive">
-						<AlertDescription>
-							{failed}{" "}
-							{failed.includes("retry") && (
-								<Button variant="link" onClick={retry}>
-									Retry
-								</Button>
-							)}
-						</AlertDescription>
-					</Alert>
+					<div className="px-4 pb-2">
+						<Alert
+							variant="destructive"
+							className="mx-auto max-w-3xl items-center"
+						>
+							<AlertDescription className="flex items-center justify-between gap-3">
+								{failed}
+								{failed.includes("retry") && (
+									<Button variant="outline" size="sm" onClick={retry}>
+										Retry
+									</Button>
+								)}
+							</AlertDescription>
+						</Alert>
+					</div>
 				)}
-				<Thread
-					key={course.id + chat.id}
-					course={course}
-					chat={chat}
-					profile={store.profile}
-					mode={props.mode}
-					model={(model) =>
-						set((s) => ({ ...s, profile: { ...s.profile, model } }))
-					}
-					update={update}
-					panel={open}
-					review={setReview}
-				/>
+				<div className="relative flex min-h-0 flex-1 flex-col">
+					{/* The chat stays mounted under the library so a reply keeps
+					    streaming and an unsent message is not lost. */}
+					<div
+						inert={library}
+						className={cn(
+							"flex min-h-0 flex-1 flex-col overflow-y-auto",
+							library && "invisible",
+						)}
+					>
+						<Thread
+							key={course.id + chat.id}
+							course={course}
+							chat={chat}
+							profile={store.profile}
+							mode={props.mode}
+							model={(model) =>
+								set((s) => ({ ...s, profile: { ...s.profile, model } }))
+							}
+							update={update}
+							panel={open}
+							review={openLesson}
+						/>
+					</div>
+					{library && (
+						<div className="bg-background absolute inset-0 flex flex-col">
+							<Library
+								key={course.id}
+								course={course}
+								open={openLesson}
+								plan={start}
+							/>
+						</div>
+					)}
+				</div>
 			</SidebarInset>
-			{ready && panel && !review && (
-				<Dialog
-					key={panel}
-					title={labels[panel]}
-					close={close}
-					wide={panel === "library" || panel === "standards"}
+			<Dialog
+				open={ready && panelOpen}
+				onOpenChange={(next) => {
+					if (!next) close();
+				}}
+			>
+				<DialogContent
+					className={cn(
+						"flex max-h-[min(calc(100dvh-2rem),46rem)] flex-col gap-0 overflow-hidden p-0",
+						panel === "standards" ? "sm:max-w-2xl" : "sm:max-w-lg",
+					)}
 				>
 					{panel === "standards" && (
 						<Standards
@@ -540,14 +381,9 @@ function Planner(props: Props) {
 							}}
 						/>
 					)}
-					{panel === "library" && (
-						<Library
-							plans={course.chats.flatMap((t) => t.plans)}
-							open={setReview}
-						/>
-					)}
 					{(panel === "class" || panel === "create") && (
 						<ClassForm
+							key={panel}
 							course={course}
 							create={panel === "create"}
 							save={saveClass}
@@ -576,16 +412,15 @@ function Planner(props: Props) {
 							}}
 						/>
 					)}
-				</Dialog>
-			)}
+				</DialogContent>
+			</Dialog>
 			{review && (
-				<Dialog
-					title={review.approved ? "Approved lesson" : "Review lesson"}
-					close={() => setReview(null)}
-					wide
-				>
-					<Review plan={review} save={savePlan} />
-				</Dialog>
+				<LessonSheet
+					plan={review}
+					open={reviewOpen}
+					close={() => setReviewOpen(false)}
+					save={savePlan}
+				/>
 			)}
 		</>
 	);

@@ -1,25 +1,46 @@
 import { Button } from "@lesson-planner/ui/components/button";
-import { DialogFooter } from "@lesson-planner/ui/components/dialog";
 import {
 	Field,
-	FieldGroup,
+	FieldDescription,
+	FieldError,
 	FieldLabel,
+	FieldTitle,
 } from "@lesson-planner/ui/components/field";
 import { Input } from "@lesson-planner/ui/components/input";
+import {
+	InputGroup,
+	InputGroupAddon,
+	InputGroupInput,
+	InputGroupText,
+} from "@lesson-planner/ui/components/input-group";
+import {
+	Item,
+	ItemActions,
+	ItemContent,
+	ItemDescription,
+	ItemTitle,
+} from "@lesson-planner/ui/components/item";
+import { Skeleton } from "@lesson-planner/ui/components/skeleton";
 import { Textarea } from "@lesson-planner/ui/components/textarea";
 import {
-	ArrowRight,
-	BookOpen,
-	Check,
+	ToggleGroup,
+	ToggleGroupItem,
+} from "@lesson-planner/ui/components/toggle-group";
+import {
+	Brain,
+	ChevronRight,
 	FileText,
+	type LucideIcon,
+	Monitor,
+	Moon,
 	Pencil,
-	Plus,
+	Sun,
 	Trash2,
 } from "lucide-react";
 import Link from "next/link";
+import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
 import { authClient } from "@/lib/auth-client";
-import { Grades, Picker, States } from "./controls";
 import {
 	type Course,
 	gradeName,
@@ -30,6 +51,48 @@ import {
 	states,
 } from "./data";
 import { newCourse } from "./preview";
+import {
+	GradePicker,
+	Hint,
+	PanelBody,
+	PanelFooter,
+	PanelForm,
+	PanelHeader,
+	Picker,
+	StatePicker,
+} from "./ui";
+
+/* A row that leads from one dialog to another. */
+function LinkRow({
+	icon: Icon,
+	title,
+	detail,
+	...props
+}: {
+	icon: LucideIcon;
+	title: string;
+	detail: string;
+	disabled?: boolean;
+	onClick: (event: React.MouseEvent<HTMLButtonElement>) => void;
+}) {
+	return (
+		<Item
+			variant="outline"
+			size="sm"
+			className="hover:bg-muted/60 flex-nowrap text-left disabled:opacity-50"
+			render={<button type="button" {...props} />}
+		>
+			<Icon className="text-muted-foreground size-4 shrink-0" />
+			<ItemContent className="min-w-0 gap-0">
+				<ItemTitle>{title}</ItemTitle>
+				<ItemDescription className="line-clamp-1 text-xs">
+					{detail}
+				</ItemDescription>
+			</ItemContent>
+			<ChevronRight className="text-muted-foreground size-4 shrink-0" />
+		</Item>
+	);
+}
 
 export function ClassForm({
 	course,
@@ -46,7 +109,7 @@ export function ClassForm({
 		create ? newCourse("", "", course.grade, course.state) : course,
 	);
 	return (
-		<form
+		<PanelForm
 			onSubmit={(e) => {
 				e.preventDefault();
 				const id = data.id || "cls-" + crypto.randomUUID();
@@ -65,21 +128,26 @@ export function ClassForm({
 				});
 			}}
 		>
-			<FieldGroup className="form-section scroll">
+			<PanelHeader title={create ? "New class" : "Class settings"}>
+				{create
+					? "Each class keeps its own chats, lessons, syllabus and memory."
+					: "Chalk uses these details in every chat for this class."}
+			</PanelHeader>
+			<PanelBody>
 				<Field>
 					<FieldLabel htmlFor="name">Class name</FieldLabel>
 					<Input
 						id="name"
 						value={data.name}
 						maxLength={60}
-						placeholder="e.g. 5th Grade Science"
+						placeholder={gradeName(data.grade) + " Science"}
 						onChange={(e) => set({ ...data, name: e.target.value })}
 					/>
 				</Field>
-				<div className="filter-row">
+				<div className="grid grid-cols-2 gap-3">
 					<Field>
 						<FieldLabel htmlFor="class-grade">Grade</FieldLabel>
-						<Grades
+						<GradePicker
 							grade={data.grade}
 							change={(grade) =>
 								set({
@@ -95,51 +163,58 @@ export function ClassForm({
 					</Field>
 					<Field>
 						<FieldLabel htmlFor="class-state">State</FieldLabel>
-						<States
+						<StatePicker
 							state={data.state}
 							change={(state) => set({ ...data, state })}
 						/>
 					</Field>
 				</div>
+				{(data.state !== course.state || data.grade !== course.grade) &&
+					!create && (
+						<p className="text-muted-foreground -mt-2 text-sm">
+							Changing state or grade clears the standards selected in this
+							class. Saved lessons stay in the library.
+						</p>
+					)}
 				<Field>
-					<FieldLabel htmlFor="duration">Class length in minutes</FieldLabel>
-					<Input
-						id="duration"
-						type="number"
-						required
-						min={10}
-						max={180}
-						value={data.duration || ""}
-						onChange={(e) => set({ ...data, duration: Number(e.target.value) })}
-					/>
+					<FieldLabel htmlFor="duration">Class length</FieldLabel>
+					<InputGroup className="max-w-36">
+						<InputGroupInput
+							id="duration"
+							type="number"
+							inputMode="numeric"
+							required
+							min={10}
+							max={180}
+							value={data.duration || ""}
+							onChange={(e) =>
+								set({ ...data, duration: Number(e.target.value) })
+							}
+						/>
+						<InputGroupAddon align="inline-end">
+							<InputGroupText>minutes</InputGroupText>
+						</InputGroupAddon>
+					</InputGroup>
 				</Field>
 				<Field>
-					<FieldLabel htmlFor="instructions">Class instructions</FieldLabel>
+					<FieldLabel htmlFor="instructions">About this class</FieldLabel>
 					<Textarea
 						id="instructions"
 						maxLength={5000}
 						rows={4}
-						placeholder="What does this group already know? Include routines, resources, and learning needs."
+						className="min-h-28"
+						placeholder="What does this group already know? Include routines, resources and learning needs."
 						value={data.instructions}
 						onChange={(e) => set({ ...data, instructions: e.target.value })}
 					/>
 				</Field>
-				{(data.state !== course.state || data.grade !== course.grade) &&
-					!create && (
-						<p className="meta">
-							Changing state or grade clears the selected standards for this
-							class. Saved lessons stay in the library.
-						</p>
-					)}
-				{create ? (
-					<p className="meta">
-						Each class has its own chats, lessons, syllabus, and memories. Add a
-						syllabus after creating the class.
-					</p>
-				) : (
-					<Button
-						type="button"
-						variant="outline"
+				{!create && (
+					<LinkRow
+						icon={FileText}
+						title={course.syllabus ? "Manage syllabus" : "Add a syllabus"}
+						detail={
+							course.syllabus?.name ?? "Keep lessons in step with your course"
+						}
 						onClick={(event) => {
 							if (!event.currentTarget.form?.reportValidity()) return;
 							save({
@@ -148,23 +223,25 @@ export function ClassForm({
 							});
 							panel("syllabus");
 						}}
-					>
-						<FileText />
-						{course.syllabus ? "Manage syllabus" : "Add syllabus"}
-						<ArrowRight />
-					</Button>
+					/>
 				)}
-			</FieldGroup>
-			<DialogFooter className="actions">
+			</PanelBody>
+			<PanelFooter>
 				<Button type="submit">
 					{create ? "Create class" : "Save changes"}
 				</Button>
-			</DialogFooter>
-		</form>
+			</PanelFooter>
+		</PanelForm>
 	);
 }
 
-export function Settings({
+const themes = [
+	{ value: "light", label: "Light", icon: Sun },
+	{ value: "dark", label: "Dark", icon: Moon },
+	{ value: "system", label: "System", icon: Monitor },
+];
+
+export function Preferences({
 	profile,
 	save,
 	panel,
@@ -178,14 +255,22 @@ export function Settings({
 	mode: Mode;
 }) {
 	const [data, set] = useState(profile);
+	const { theme, setTheme } = useTheme();
 	return (
-		<form
+		<PanelForm
 			onSubmit={(e) => {
 				e.preventDefault();
 				save(data);
 			}}
 		>
-			<FieldGroup className="form-section scroll">
+			<PanelHeader title="Settings">
+				{account
+					? "Your workspace syncs with your account."
+					: mode === "guest"
+						? "Your setup is saved only in this tab. Sign in to keep it and start planning."
+						: "Workspace changes are saved only in this browser."}
+			</PanelHeader>
+			<PanelBody>
 				<Field>
 					<FieldLabel htmlFor="display-name">Display name</FieldLabel>
 					<Input
@@ -197,49 +282,64 @@ export function Settings({
 					/>
 				</Field>
 				<Field>
-					<FieldLabel htmlFor="preferences">
-						Preferences for all classes
-					</FieldLabel>
+					<FieldLabel htmlFor="preferences">Teaching preferences</FieldLabel>
 					<Textarea
 						id="preferences"
 						rows={4}
+						className="min-h-28"
 						maxLength={3000}
 						value={data.notes}
 						onChange={(e) => set({ ...data, notes: e.target.value })}
 						placeholder="I like to begin with a hands-on question…"
 					/>
+					<FieldDescription>Applied to all of your classes.</FieldDescription>
 				</Field>
-				<Button
-					type="button"
-					variant="outline"
+				<LinkRow
+					icon={Brain}
+					title="Memory"
+					detail="Routines and preferences Chalk remembers"
 					disabled={!data.name.trim()}
 					onClick={() => {
 						save(data);
 						panel("memory");
 					}}
-				>
-					<BookOpen />
-					Manage memory
-					<ArrowRight />
-				</Button>
-				<p className="meta">
-					{mode === "preview"
-						? "Local preview uses editable examples and templates. Connect Vercel to use the AI models. "
-						: mode === "guest"
-							? "Sign in to use the planning agent. "
-							: "Live planning uses Eve, Vercel AI Gateway and Sandbox. "}
-					{account
-						? "Your workspace syncs with your account."
-						: mode === "guest"
-							? "Your setup is saved only in this tab."
-							: "Workspace changes are saved only in this browser."}
-				</p>
-			</FieldGroup>
-			<DialogFooter className="actions spread">
+				/>
+				<Field>
+					<FieldTitle id="appearance">Appearance</FieldTitle>
+					<ToggleGroup
+						aria-labelledby="appearance"
+						variant="outline"
+						spacing={0}
+						className="w-full"
+						value={[theme ?? "light"]}
+						onValueChange={([next]) => {
+							if (next) setTheme(next);
+						}}
+					>
+						{themes.map(({ value, label, icon: Icon }) => (
+							<ToggleGroupItem
+								key={value}
+								value={value}
+								className="flex-1 text-muted-foreground aria-pressed:bg-brand-soft aria-pressed:text-brand-strong"
+							>
+								<Icon />
+								{label}
+							</ToggleGroupItem>
+						))}
+					</ToggleGroup>
+				</Field>
+				{mode === "preview" && (
+					<p className="text-muted-foreground text-xs">
+						This local preview uses editable examples and templates. Connect
+						Vercel to plan with the AI models.
+					</p>
+				)}
+			</PanelBody>
+			<PanelFooter className="justify-between sm:justify-between">
 				{account ? (
 					<Button
-						type="button"
 						variant="ghost"
+						className="-ml-2.5"
 						onClick={() =>
 							void authClient.signOut({
 								fetchOptions: { onSuccess: () => location.reload() },
@@ -252,6 +352,7 @@ export function Settings({
 					<Button
 						nativeButton={false}
 						variant="ghost"
+						className="-ml-2.5"
 						render={<Link href="/login" />}
 					>
 						Sign in
@@ -260,8 +361,8 @@ export function Settings({
 				<Button type="submit" disabled={!data.name.trim()}>
 					Save changes
 				</Button>
-			</DialogFooter>
-		</form>
+			</PanelFooter>
+		</PanelForm>
 	);
 }
 
@@ -279,28 +380,24 @@ export function Memory({
 	const [scope, setScope] = useState(course.id);
 	return (
 		<>
-			<div className="form-section">
-				<Field>
-					<FieldLabel htmlFor="scope">Remember for</FieldLabel>
-					<Picker
-						id="scope"
-						label="Remember for"
-						value={scope}
-						change={setScope}
-						options={[
-							{
-								value: course.id,
-								label: course.name + " only · " + states[course.state],
-							},
-							{ value: "profile", label: "All my classes" },
-						]}
-					/>
-				</Field>
-				<p className="meta">
-					Keep shared routines and preferences here. Leave out names and
-					individual student details. Removing a memory leaves existing chats
-					intact.
-				</p>
+			<PanelHeader title="Memory">
+				Routines and preferences Chalk keeps in mind. Leave out names and
+				details about individual students.
+			</PanelHeader>
+			<div className="shrink-0 px-5 pb-4 sm:px-6">
+				<Picker
+					id="scope"
+					label="Remember for"
+					value={scope}
+					change={setScope}
+					options={[
+						{
+							value: course.id,
+							label: course.name + " only · " + states[course.state],
+						},
+						{ value: "profile", label: "All my classes" },
+					]}
+				/>
 			</div>
 			<Notes
 				key={scope}
@@ -312,6 +409,7 @@ export function Memory({
 		</>
 	);
 }
+
 function Notes({
 	scope,
 	online,
@@ -324,7 +422,9 @@ function Notes({
 	update: (scope: string, notes: Note[]) => void;
 }) {
 	const [rows, setRows] = useState(local);
-	const [busy, setBusy] = useState(online);
+	const [loading, setLoading] = useState(online);
+	const [saving, setSaving] = useState(false);
+	const busy = loading || saving;
 	const [error, setError] = useState("");
 	const [editing, setEditing] = useState(false);
 	const [name, setName] = useState("");
@@ -341,12 +441,19 @@ function Notes({
 			.catch(() => {
 				if (!ctrl.signal.aborted) setError("Couldn’t load memories.");
 			})
-			.finally(() => setBusy(false));
+			.finally(() => {
+				if (!ctrl.signal.aborted) setLoading(false);
+			});
 		return () => ctrl.abort();
 	}, [url, online]);
+	function reset() {
+		setEditing(false);
+		setName("");
+		setNote("");
+	}
 	async function change(item: Note, remove = false) {
 		setError("");
-		setBusy(true);
+		setSaving(true);
 		try {
 			let next = rows.filter((n) => n.name !== item.name);
 			if (online) {
@@ -362,78 +469,97 @@ function Notes({
 				update(scope, next);
 			}
 			setRows(next);
-			setEditing(false);
-			setName("");
-			setNote("");
+			reset();
 		} catch {
 			setError("Couldn’t save memories. Please try again.");
 		} finally {
-			setBusy(false);
+			setSaving(false);
 		}
 	}
 	return (
-		<form
+		<PanelForm
 			onSubmit={(e) => {
 				e.preventDefault();
 				void change({ name: name.trim(), note: note.trim() });
 			}}
 		>
-			<FieldGroup className="form-section scroll">
-				{error && (
-					<p role="alert" className="error">
-						{error}
-					</p>
-				)}
-				{!rows.length && !busy && !error && (
-					<p className="meta">No memories yet.</p>
-				)}
-				{rows.map((item) => (
-					<div className="memory" key={item.name}>
-						<div>
-							<b>{item.name}</b>
-							<p>{item.note}</p>
-						</div>
-						<Button
-							type="button"
-							variant="ghost"
-							size="icon"
-							aria-label={"Edit " + item.name}
-							onClick={() => {
-								setName(item.name);
-								setNote(item.note);
-								setEditing(true);
-							}}
-						>
-							<Pencil />
-						</Button>
-						<Button
-							type="button"
-							variant="ghost"
-							size="icon"
-							disabled={busy}
-							aria-label={"Delete " + item.name}
-							onClick={() => void change(item, true)}
-						>
-							<Trash2 />
-						</Button>
+			<PanelBody>
+				{error && <FieldError>{error}</FieldError>}
+				{loading ? (
+					<div role="status" className="space-y-2.5 rounded-lg border p-4">
+						<span className="sr-only">Loading memories…</span>
+						<Skeleton className="h-3.5 w-32" />
+						<Skeleton className="h-3.5 w-4/5" />
 					</div>
-				))}
+				) : rows.length ? (
+					<ul className="shrink-0 divide-y overflow-hidden rounded-lg border">
+						{rows.map((item) => (
+							<Item
+								key={item.name}
+								size="sm"
+								className="flex-nowrap items-start rounded-none border-0"
+								render={<li />}
+							>
+								<ItemContent className="min-w-0 gap-0.5">
+									<ItemTitle>{item.name}</ItemTitle>
+									<ItemDescription className="line-clamp-none">
+										{item.note}
+									</ItemDescription>
+								</ItemContent>
+								<ItemActions className="text-muted-foreground -mr-1 gap-0">
+									<Hint label="Edit">
+										<Button
+											variant="ghost"
+											size="icon-sm"
+											aria-label={"Edit " + item.name}
+											onClick={() => {
+												setName(item.name);
+												setNote(item.note);
+												setEditing(true);
+											}}
+										>
+											<Pencil />
+										</Button>
+									</Hint>
+									<Hint label="Delete">
+										<Button
+											variant="ghost"
+											size="icon-sm"
+											disabled={busy}
+											aria-label={"Delete " + item.name}
+											onClick={() => void change(item, true)}
+										>
+											<Trash2 />
+										</Button>
+									</Hint>
+								</ItemActions>
+							</Item>
+						))}
+					</ul>
+				) : (
+					!error && (
+						<p className="text-muted-foreground rounded-lg border border-dashed px-4 py-5 text-center text-sm">
+							Nothing remembered here yet.
+						</p>
+					)
+				)}
 				<Field>
-					<FieldLabel htmlFor="memory-name">Title</FieldLabel>
+					<FieldLabel htmlFor="memory-name">
+						{editing ? "Editing" : "Add a memory"}
+					</FieldLabel>
 					<Input
 						id="memory-name"
 						value={name}
 						readOnly={editing}
+						className="read-only:bg-muted read-only:text-muted-foreground"
 						required
 						maxLength={70}
 						onChange={(e) => setName(e.target.value)}
 						placeholder="Opening routine"
 					/>
-				</Field>
-				<Field>
-					<FieldLabel htmlFor="memory-note">Memory</FieldLabel>
 					<Textarea
 						id="memory-note"
+						aria-label="What to remember"
 						value={note}
 						rows={3}
 						required
@@ -442,26 +568,17 @@ function Notes({
 						placeholder="Leave five minutes for a warm-up."
 					/>
 				</Field>
-			</FieldGroup>
-			<DialogFooter className="actions">
+			</PanelBody>
+			<PanelFooter>
 				{editing && (
-					<Button
-						type="button"
-						variant="outline"
-						onClick={() => {
-							setName("");
-							setNote("");
-							setEditing(false);
-						}}
-					>
+					<Button variant="ghost" onClick={reset}>
 						Cancel
 					</Button>
 				)}
 				<Button type="submit" disabled={busy || !name.trim() || !note.trim()}>
-					{editing ? <Check /> : <Plus />}
 					{editing ? "Save memory" : "Add memory"}
 				</Button>
-			</DialogFooter>
-		</form>
+			</PanelFooter>
+		</PanelForm>
 	);
 }

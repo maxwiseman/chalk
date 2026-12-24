@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
-import "@fontsource-variable/inter/index.css";
+import { Inter, Lora } from "next/font/google";
 import "../index.css";
 import Providers from "@/components/providers";
+
+const sans = Inter({ subsets: ["latin"], variable: "--font-sans" });
+const heading = Lora({ subsets: ["latin"], variable: "--font-heading" });
 
 export const metadata: Metadata = {
 	title: "Chalk · Lesson planner",
@@ -14,7 +17,11 @@ export default function RootLayout({
 	children,
 }: Readonly<{ children: React.ReactNode }>) {
 	return (
-		<html lang="en" suppressHydrationWarning>
+		<html
+			lang="en"
+			suppressHydrationWarning
+			className={`${sans.variable} ${heading.variable}`}
+		>
 			<body className="antialiased">
 				<Providers>{children}</Providers>
 			</body>

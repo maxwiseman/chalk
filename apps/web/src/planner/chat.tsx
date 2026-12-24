@@ -1,42 +1,36 @@
 import { Badge } from "@lesson-planner/ui/components/badge";
+import { Bubble, BubbleContent } from "@lesson-planner/ui/components/bubble";
 import { Button } from "@lesson-planner/ui/components/button";
 import {
-	DropdownMenu,
-	DropdownMenuContent,
-	DropdownMenuGroup,
-	DropdownMenuLabel,
-	DropdownMenuRadioGroup,
-	DropdownMenuRadioItem,
-	DropdownMenuTrigger,
-} from "@lesson-planner/ui/components/dropdown-menu";
+	Marker,
+	MarkerContent,
+	MarkerIcon,
+} from "@lesson-planner/ui/components/marker";
 import {
-	InputGroup,
-	InputGroupAddon,
-	InputGroupButton,
-	InputGroupTextarea,
-} from "@lesson-planner/ui/components/input-group";
+	Message,
+	MessageContent,
+	MessageHeader,
+} from "@lesson-planner/ui/components/message";
+import {
+	MessageScroller,
+	MessageScrollerButton,
+	MessageScrollerContent,
+	MessageScrollerItem,
+	MessageScrollerProvider,
+	MessageScrollerViewport,
+} from "@lesson-planner/ui/components/message-scroller";
 import { Spinner } from "@lesson-planner/ui/components/spinner";
+import { cn } from "@lesson-planner/ui/lib/utils";
 import { ClientError } from "eve/client";
 import { idle } from "eve/events";
 import { useEveAgent } from "eve/react";
-import {
-	ArrowUp,
-	Calendar,
-	ChevronDown,
-	FileText,
-	ListChecks,
-	NotebookPen,
-	Paperclip,
-	Plus,
-	Square,
-	X,
-} from "lucide-react";
+import { Brain, Calendar, NotebookPen, Paperclip } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import Markdown from "react-markdown";
 import { z } from "zod";
-import { Hint } from "./controls";
+import { Composer } from "./composer";
 import {
 	type Chat,
 	type Course,
@@ -46,13 +40,12 @@ import {
 	lessonText,
 	type Mode,
 	type Model,
-	models,
 	type Panel,
 	type Plan,
 	type Profile,
 	states,
 } from "./data";
-import { LessonRow } from "./lessons";
+import { LessonSet } from "./lessons";
 import { preview } from "./preview";
 
 type Props = {
@@ -81,6 +74,62 @@ async function token(id: string) {
 	return (await res.json()).token as string;
 }
 
+function Turn({
+	id,
+	role,
+	children,
+}: {
+	id: string;
+	role: Entry["role"];
+	children: ReactNode;
+}) {
+	const user = role === "user";
+	return (
+		<MessageScrollerItem messageId={id} scrollAnchor={user}>
+			<Message align={user ? "end" : "start"} className="text-[0.9375rem]">
+				<MessageContent className="gap-3">
+					{user ? (
+						<Bubble variant="secondary" align="end">
+							<BubbleContent className="rounded-2xl px-4 py-2.5 text-[0.9375rem]">
+								{children}
+							</BubbleContent>
+						</Bubble>
+					) : (
+						<>
+							<MessageHeader className="font-heading text-foreground -mb-1.5 gap-2 px-0 text-base font-semibold tracking-tight">
+								<Image
+									unoptimized
+									src="/book.svg"
+									alt=""
+									width={18}
+									height={15}
+								/>
+								Chalk
+							</MessageHeader>
+							{children}
+						</>
+					)}
+				</MessageContent>
+			</Message>
+		</MessageScrollerItem>
+	);
+}
+
+function Prose({ children, plain }: { children: string; plain?: boolean }) {
+	return (
+		<div
+			className={cn(
+				"prose-chat leading-relaxed",
+				plain && "whitespace-pre-wrap",
+			)}
+		>
+			<Markdown skipHtml disallowedElements={["img"]}>
+				{children}
+			</Markdown>
+		</div>
+	);
+}
+
 export function Thread({
 	course,
 	chat,
@@ -94,8 +143,6 @@ export function Thread({
 	const [text, setText] = useState("");
 	const [error, setError] = useState("");
 	const input = useRef<HTMLTextAreaElement>(null);
-	const scroller = useRef<HTMLDivElement>(null);
-	const follow = useRef(true);
 	const live = mode === "live" || mode === "local";
 	const [session] = useState(chat.sessionId);
 	const agent = useEveAgent({
@@ -219,10 +266,6 @@ export function Thread({
 			});
 	}, [messages, chat.grade, chat.state, chat.plans, update]);
 	useEffect(() => {
-		if (!scroller.current || !follow.current) return;
-		scroller.current.scrollTop = scroller.current.scrollHeight;
-	}, [messages, chat.entries, chat.plans, busy]);
-	useEffect(() => {
 		if (mode !== "live") return;
 		try {
 			const prompt = sessionStorage.getItem("chalk.pendingPrompt");
@@ -256,7 +299,6 @@ export function Thread({
 		const id = crypto.randomUUID();
 		setError("");
 		setText("");
-		follow.current = true;
 		const title =
 			chat.title ||
 			(message.length <= 66
@@ -312,21 +354,47 @@ export function Thread({
 			setText(message);
 		}
 	}
-	function showPlan(plan: Plan, i: number, total: number) {
-		return (
-			<LessonRow
-				key={plan.id}
-				plan={plan}
-				open={review}
-				day={total > 1 ? i + 1 : undefined}
-			/>
+	const starters = [
+		{
+			label: "Plan a lesson",
+			icon: NotebookPen,
+			color: "text-primary",
+			run: () => starter("Plan a lesson on "),
+		},
+		{
+			label: "Plan a week",
+			icon: Calendar,
+			color: "text-sky-600 dark:text-sky-400",
+			run: () => starter("Plan a week of lessons on "),
+		},
+		{
+			label: "Use a syllabus",
+			icon: Paperclip,
+			color: "text-lime-700 dark:text-lime-400",
+			run: () => panel("syllabus"),
+		},
+	];
+	// The stage of the lesson set being written, if there is one.
+	const drafting = messages
+		.at(-1)
+		?.parts.findLast(
+			(part) =>
+				part.type === "tool" &&
+				part.name === "draft_lessons" &&
+				part.state !== "completed" &&
+				part.state !== "failed",
 		);
-	}
-	const rows = chat.plans;
+	const stage =
+		drafting?.type === "tool"
+			? (stages[(drafting.output as { stage?: string })?.stage ?? ""] ??
+				"Outlining lessons")
+			: "Thinking";
+	const lessons = (ids: string[] = []) =>
+		ids.flatMap((id) => chat.plans.find((p) => p.id === id) ?? []);
 	return (
-		<div className={blank ? "thread home" : "thread"}>
+		<div className="flex min-h-0 flex-1 flex-col">
 			{blank ? (
-				<div className="intro">
+				<div className="flex min-h-fit flex-1 flex-col items-center justify-end px-5 pt-6 text-center">
 					<Image
 						unoptimized
 						loading="eager"
@@ -334,115 +402,124 @@ export function Thread({
 						alt=""
 						width={300}
 						height={200}
-						className="mascot"
+						className="mascot-outline h-[clamp(5.5rem,20dvh,11.5rem)] w-auto object-contain"
 						fetchPriority="high"
 					/>
-					<h1>What are we teaching today?</h1>
+					<h1 className="font-heading mt-4 mb-7 text-[2rem] leading-tight font-medium tracking-tight text-balance @2xl/main:text-5xl">
+						What are we teaching today?
+					</h1>
 				</div>
 			) : (
-				<div
-					ref={scroller}
-					className="conversation"
-					onScroll={(e) => {
-						const el = e.currentTarget;
-						follow.current =
-							el.scrollHeight - el.scrollTop - el.clientHeight < 80;
-					}}
+				<MessageScrollerProvider
+					autoScroll
+					defaultScrollPosition="last-anchor"
+					scrollMargin={24}
 				>
-					<div className="content">
-						<h1 className={chat.sample ? undefined : "sr-only"}>
-							{chat.title}
-						</h1>
-						{chat.sample && (
-							<Badge variant="secondary" className="rounded-md">
-								Example conversation
-							</Badge>
-						)}
-						{savedEntries.map((entry) => (
-							<div className={entry.role} key={entry.id}>
-								{entry.role === "assistant" && (
-									<strong className="author">Chalk</strong>
+					<MessageScroller className="flex-1">
+						<h1 className="sr-only">{chat.title}</h1>
+						<MessageScrollerViewport>
+							<MessageScrollerContent
+								aria-busy={busy}
+								className="mx-auto w-full max-w-3xl px-4 pt-4 pb-10 @2xl/main:px-6"
+							>
+								{chat.sample && (
+									<Badge
+										variant="outline"
+										className="text-muted-foreground mx-auto"
+									>
+										Example conversation
+									</Badge>
 								)}
-								<Markdown skipHtml disallowedElements={["img"]}>
-									{entry.text}
-								</Markdown>
-								{entry.plans?.map((key, i) => {
-									const plan = rows.find((p) => p.id === key);
-									return plan && showPlan(plan, i, entry.plans?.length ?? 1);
-								})}
-							</div>
-						))}
-						{messages.map((message) => (
-							<div key={message.id} className={message.role}>
-								{message.role === "assistant" && (
-									<strong className="author">Chalk</strong>
+								{savedEntries.map((entry) => (
+									<Turn key={entry.id} id={entry.id} role={entry.role}>
+										{entry.text && (
+											<Prose plain={entry.role === "user"}>{entry.text}</Prose>
+										)}
+										<LessonSet plans={lessons(entry.plans)} open={review} />
+									</Turn>
+								))}
+								{messages.map((message) => (
+									<Turn
+										key={message.id}
+										id={message.id}
+										role={message.role === "user" ? "user" : "assistant"}
+									>
+										{message.parts.map((part, i) => {
+											if (part.type === "text")
+												return (
+													<Prose
+														key={part.id ?? i}
+														plain={message.role === "user"}
+													>
+														{part.text}
+													</Prose>
+												);
+											if (part.type !== "tool") return null;
+											if (part.name === "draft_lessons") {
+												if (part.state === "failed")
+													return (
+														<p
+															key={part.callId}
+															className="text-destructive text-sm"
+														>
+															The lesson review didn’t finish. Try again with a
+															shorter request.
+														</p>
+													);
+												if (part.state !== "completed") return null;
+												return (
+													<LessonSet
+														key={part.callId}
+														plans={chat.plans.filter((p) =>
+															p.id.startsWith(part.callId + "-"),
+														)}
+														open={review}
+													/>
+												);
+											}
+											if (
+												part.state === "completed" &&
+												/^(profile|classroom)__/.test(part.name)
+											)
+												return (
+													<Marker key={part.callId}>
+														<MarkerIcon>
+															<Brain />
+														</MarkerIcon>
+														<MarkerContent>
+															Updated{" "}
+															{part.name.startsWith("profile")
+																? "teacher"
+																: "class"}{" "}
+															memory
+														</MarkerContent>
+													</Marker>
+												);
+											return null;
+										})}
+									</Turn>
+								))}
+								{(busy || agent.status === "resuming") && (
+									<Marker role="status">
+										<MarkerIcon>
+											<Spinner />
+										</MarkerIcon>
+										<MarkerContent className="shimmer">
+											{busy ? stage : "Opening conversation"}…
+										</MarkerContent>
+									</Marker>
 								)}
-								{message.parts.map((part, i) => {
-									if (part.type === "text")
-										return (
-											<Markdown
-												key={part.id ?? i}
-												skipHtml
-												disallowedElements={["img"]}
-											>
-												{part.text}
-											</Markdown>
-										);
-									if (part.type !== "tool") return null;
-									if (part.name === "draft_lessons") {
-										if (part.state === "failed")
-											return (
-												<p key={part.callId} className="error">
-													The lesson review didn’t finish. Try again with a
-													shorter request.
-												</p>
-											);
-										const plans = rows.filter((p) =>
-											p.id.startsWith(part.callId + "-"),
-										);
-										if (part.state === "completed")
-											return plans.map((p, index) =>
-												showPlan(p, index, plans.length),
-											);
-										const status = (part.output as { stage?: string })?.stage;
-										return (
-											<p key={part.callId} className="meta">
-												{stages[status ?? ""] ?? "Outlining lessons"}…
-											</p>
-										);
-									}
-									if (
-										part.state === "completed" &&
-										/^(profile|classroom)__/.test(part.name)
-									)
-										return (
-											<p className="meta" key={part.callId}>
-												Updated{" "}
-												{part.name.startsWith("profile") ? "teacher" : "class"}{" "}
-												memory
-											</p>
-										);
-									return null;
-								})}
-							</div>
-						))}
-						{busy && (
-							<div role="status" className="thinking">
-								<Spinner />
-								Working on your request…
-							</div>
-						)}
-						{agent.status === "resuming" && (
-							<p role="status">Opening conversation…</p>
-						)}
-					</div>
-				</div>
+							</MessageScrollerContent>
+						</MessageScrollerViewport>
+						<MessageScrollerButton className="rounded-full shadow-sm" />
+					</MessageScroller>
+				</MessageScrollerProvider>
 			)}
-			<div className="composer-area">
+			<div className="mx-auto w-full max-w-3xl shrink-0 px-4 pb-[max(1rem,env(safe-area-inset-bottom))] @2xl/main:px-6">
 				{expired ? (
 					<div
 						role="status"
-						className="mb-3 flex items-center justify-between gap-2 text-sm"
+						className="bg-card mb-3 flex items-center justify-between gap-3 rounded-lg border py-2 pr-2 pl-4 text-sm"
 					>
 						This session has ended. Your saved lessons are still here.
 						<Button variant="outline" size="sm" onClick={continueChat}>
@@ -451,174 +528,64 @@ export function Thread({
 					</div>
 				) : (
 					(error || agent.error) && (
-						<p className="error" role="alert">
+						<p className="text-destructive mb-3 px-1 text-sm" role="alert">
 							{error ||
 								"Chalk couldn’t finish this request. Try again or start a new chat."}{" "}
-							{mode === "guest" && <Link href="/login">Sign in</Link>}
+							{mode === "guest" && (
+								<Link
+									className="font-medium underline underline-offset-4"
+									href="/login"
+								>
+									Sign in
+								</Link>
+							)}
 						</p>
 					)
 				)}
+				<Composer
+					ref={input}
+					text={text}
+					setText={setText}
+					send={() => void send()}
+					stop={() => void agent.cancel()}
+					busy={busy}
+					blocked={agent.status === "resuming"}
+					home={blank}
+					mode={mode}
+					model={profile.model}
+					setModel={model}
+					panel={panel}
+					syllabus={course.syllabus}
+					standards={chat.standards}
+					removeStandard={(id) =>
+						update((c) => ({
+							...c,
+							standards: c.standards.filter((s) => s.id !== id),
+						}))
+					}
+				/>
 				{!blank && mode === "preview" && (
-					<p className="preview">
-						Local preview · Editable templates only. AI and automatic memory are
+					<p className="text-muted-foreground mt-2.5 text-center text-xs">
+						Local preview with editable templates. AI and automatic memory are
 						offline.
 					</p>
 				)}
-				<InputGroup className="composer">
-					{(course.syllabus || chat.standards.length > 0) && (
-						<InputGroupAddon align="block-start" className="attached">
-							{course.syllabus && (
-								<InputGroupButton
-									variant="secondary"
-									type="button"
-									onClick={() => panel("syllabus")}
-								>
-									<FileText />
-									{course.syllabus.name}
-								</InputGroupButton>
-							)}
-							{chat.standards.map((s) => (
-								<InputGroupButton
-									variant="secondary"
-									key={s.id}
-									type="button"
-									title={"Remove " + s.text}
-									onClick={() =>
-										update((c) => ({
-											...c,
-											standards: c.standards.filter((t) => t.id !== s.id),
-										}))
-									}
-								>
-									{s.code === "Uncoded" ? s.text.slice(0, 30) : s.code}
-									<X />
-								</InputGroupButton>
-							))}
-						</InputGroupAddon>
-					)}
-					<InputGroupTextarea
-						ref={input}
-						aria-label="Message Chalk"
-						rows={2}
-						placeholder={
-							blank
-								? "Describe a lesson, a topic, or your whole week…"
-								: "Ask a follow-up or request changes…"
-						}
-						maxLength={10000}
-						value={text}
-						onChange={(e) => setText(e.target.value)}
-						onKeyDown={(e) => {
-							if (
-								e.key === "Enter" &&
-								!e.shiftKey &&
-								!e.nativeEvent.isComposing
-							) {
-								e.preventDefault();
-								void send();
-							}
-						}}
-					/>
-					<InputGroupAddon align="block-end" className="tools">
-						<Hint label="Attach syllabus">
-							<InputGroupButton
-								variant="outline"
-								size="icon-sm"
-								aria-label="Attach syllabus"
-								className="add"
-								onClick={() => panel("syllabus")}
-							>
-								<Plus />
-							</InputGroupButton>
-						</Hint>
-						<Hint label="Select standards">
-							<InputGroupButton
-								variant="outline"
-								size="sm"
-								aria-label="Select standards"
-								className="pick"
-								onClick={() => panel("standards")}
-							>
-								<ListChecks />
-								<span>Standards</span>
-							</InputGroupButton>
-						</Hint>
-						<DropdownMenu>
-							<DropdownMenuTrigger
-								render={
-									<InputGroupButton
-										size="sm"
-										aria-label="Choose model"
-										className="model"
-									/>
-								}
-							>
-								<span className="truncate">{models[profile.model]}</span>
-								<ChevronDown />
-							</DropdownMenuTrigger>
-							<DropdownMenuContent
-								className="chalk-popup model-menu"
-								align="end"
-								side="top"
-							>
-								<DropdownMenuGroup>
-									<DropdownMenuLabel>
-										{mode === "preview"
-											? "Model for live planning"
-											: "Model for all agents"}
-									</DropdownMenuLabel>
-									<DropdownMenuRadioGroup
-										value={profile.model}
-										onValueChange={(key) => model(key as Model)}
-									>
-										{Object.entries(models).map(([key, name]) => (
-											<DropdownMenuRadioItem key={key} value={key} closeOnClick>
-												{name}
-											</DropdownMenuRadioItem>
-										))}
-									</DropdownMenuRadioGroup>
-								</DropdownMenuGroup>
-							</DropdownMenuContent>
-						</DropdownMenu>
-						<Hint label={busy ? "Stop generating" : "Send message"}>
-							<InputGroupButton
-								variant="default"
-								size="icon-sm"
-								className="send"
-								aria-label={busy ? "Stop generating" : "Send message"}
-								disabled={
-									agent.status === "resuming" || (!busy && !text.trim())
-								}
-								onClick={() => (busy ? void agent.cancel() : void send())}
-							>
-								{busy ? <Square fill="currentColor" /> : <ArrowUp />}
-							</InputGroupButton>
-						</Hint>
-					</InputGroupAddon>
-				</InputGroup>
-				{blank && (
-					<div className="starters">
-						<Button
-							variant="outline"
-							onClick={() => starter("Plan a lesson on ")}
-						>
-							<NotebookPen />
-							Plan a lesson
-						</Button>
-						<Button
-							variant="outline"
-							onClick={() => starter("Plan a week of lessons on ")}
-						>
-							<Calendar />
-							Plan a week
-						</Button>
-						<Button variant="outline" onClick={() => panel("syllabus")}>
-							<Paperclip />
-							Use a syllabus
-						</Button>
-					</div>
-				)}
 			</div>
+			{blank && (
+				<div className="flex flex-[0.6] flex-wrap content-start justify-center gap-2 px-4 pt-2 pb-6">
+					{starters.map(({ label, icon: Icon, color, run }) => (
+						<Button
+							key={label}
+							variant="outline"
+							className="rounded-full bg-transparent px-3.5 font-normal shadow-none"
+							onClick={run}
+						>
+							<Icon className={color} />
+							{label}
+						</Button>
+					))}
+				</div>
+			)}
 		</div>
 	);
 }

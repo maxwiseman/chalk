@@ -10,6 +10,8 @@
     "includes": [
       "**",
       "!**/.next",
+      "!**/.eve",
+      "!**/.output",
       "!**/dist",
       "!**/.turbo",
       "!**/.nx",

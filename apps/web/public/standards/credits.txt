@@ -1,0 +1,1057 @@
+Academic standards sources and licenses
+
+Derived from Learning Commons Knowledge Graph v1.18.0 (December 17, 2026)
+https://docs.learningcommons.org/knowledge-graph/datasets/standards/us-academic-standards
+https://creativecommons.org/licenses/by/4.0/
+
+Georgia standards are provided by the Georgia Department of Education.
+The Georgia standards and the reformatted Georgia data here are CC BY-NC-SA.
+https://case.georgiastandards.org/ims/case/v1p1/CFLicenses/2f22abe2-eb0a-415f-8b45-a13859b35aca
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+We selected K–12 items from frameworks marked current, grouped them by state,
+converted some formatting to plain text, and removed duplicates and placeholders.
+'Uncoded' indicates a missing statement code. Each record retains a CASE UUID.
+The status in parentheses comes directly from the provider. A current framework
+may still be marked Draft or Pending Implementation. Check your state or district
+for the standards in effect for your course and year.
+
+
+Alabama
+=======
+
+English Language Arts (2021) (Adopted)
+https://alabamastandards.org/ims/case/v1p0/CFDocuments/d5af742b-1042-4647-a45a-027e4c4a2f1f
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Alabama English Language Arts standards provided by Alabama State Department of Education available at https://www.alabamaachieves.org/wp-content/uploads/2021/08/2021-Alabama-English-Language-Arts-Course-of-Study.pdf.
+
+Mathematics (2019) (Adopted)
+https://alabamastandards.org/ims/case/v1p0/CFDocuments/0c01a9eb-4d20-4578-89fb-3876b435c3d4
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Alabama Mathematics standards provided by Alabama State Department of Education available at https://www.alabamaachieves.org/wp-content/uploads/2022/09/AS_2022923_2019-Alabama-Mathematics-COS_V1.0.pdf.
+
+Science (2023) (Adopted)
+https://alabamastandards.org/ims/case/v1p0/CFDocuments/d90c97ad-c327-4799-97bc-37789308baab
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Alabama Science standards provided by Alabama State Department of Education available at https://www.alabamaachieves.org/wp-content/uploads/2024/02/AS_20240213_2023-Alabama-Course-of-Study-Science_V1.0.pdf.
+
+Social Studies (2024) (Adopted)
+https://alabamastandards.org/ims/case/v1p0/CFDocuments/5936b8cf-ae38-49ca-aa4c-85707bbdef07
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Alabama Social Studies standards provided by Alabama State Department of Education available at https://www.alabamaachieves.org/wp-content/uploads/2025/01/AS_20250110_2024-Alabama-Course-of-Study-Social-Studies_V1.0.pdf.
+
+
+Alaska
+======
+
+Alaska English/Language Arts Standards (2012) - with WIDA Correspondences (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/c64930d4-d7cb-11e8-824f-0242ac160002
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Alaska English Language Arts standards provided by Alaska Department of Education & Early Development available at https://education.alaska.gov/akstandards/ela/Adopted_ELA.pdf.
+
+Alaska Mathematics Standards (2012) - with WIDA Correspondences (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/c649e0a2-d7cb-11e8-824f-0242ac160002
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Alaska Mathematics standards provided by Alaska Department of Education & Early Development available at https://education.alaska.gov/akstandards/math/adopted_math.pdf.
+
+Alaska Science Standards (2019) - with WIDA Correspondences (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/ef5da714-d5ba-4db0-aa64-cdf126327c52
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Alaska Science standards provided by Alaska Department of Education & Early Development available at https://education.alaska.gov/akstandards/science/science-standards-for-alaska.pdf.
+
+Alaska Social Studies (2024) - with WIDA Correspondences (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/e9e3676e-bc7c-4a3e-a6f3-49a38899dd59
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Alaska Social Studies standards provided by Alaska Department of Education & Early Development available at https://education.alaska.gov/akstandards/Adopted-AK-SS-Standards-2024.pdf.
+
+
+Arizona
+=======
+
+Arizona English Language Arts Standards (2016) (Adopted)
+https://standards.azed.gov/uri/c664d506-d7cb-11e8-824f-0242ac160002
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Arizona English Language Arts standards provided by Arizona Department of Education available at https://www.azed.gov/standards-practices/k-12standards/english-language-arts-standards/.
+
+Arizona History and Social Science Standards (2018) (Adopted)
+https://standards.azed.gov/ims/case/v1p0/CFDocuments/d1d59aa0-f509-4516-a836-74e2085cf0f0
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Arizona Social Studies standards provided by Arizona Department of Education available at https://www.azed.gov/sites/default/files/2023/03/2018%20History%20and%20Social%20Science%20Standards%20_Update8.23.19.pdf.
+
+Arizona Mathematics Standards (2016) (Adopted)
+https://standards.azed.gov/uri/c6498415-d7cb-11e8-824f-0242ac160002
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Arizona Mathematics standards provided by Arizona Department of Education available at https://www.azed.gov/standards-practices/k-12standards/mathematics-standards/.
+
+Arizona Science Standards (2018) (Adopted)
+https://standards.azed.gov/ims/case/v1p0/CFDocuments/8bbfb0aa-1273-4bf4-8217-31bffd0107b4
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Arizona Science standards provided by Arizona Department of Education available at https://www.azed.gov/sites/default/files/2022/03/Complete%20Set%20of%20Standards%20Doc%203_29_22.pdf.
+
+
+Arkansas
+========
+
+Arkansas English Language Arts Standards (2023) (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/372ad0dc-1deb-4488-aff5-cbc35968fe67
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Arkansas English Language Arts standards provided by Arkansas Division of Elementary & Secondary Education available at https://dese.ade.arkansas.gov/Files/AR_2023_K-12_ELA_Standards_LS_7.2023_LS.pdf.
+
+Arkansas K-12 Science Standards (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/90d72576-8eac-11ec-855b-0242ac1c0003
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Arkansas Science standards provided by Arkansas Department of Education & Early Development.
+
+Arkansas Mathematics Standards and Courses (2023) (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/9d43ccc4-b4ef-4e24-9c59-580ed9dd97c7
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Arkansas Mathematics standards provided by Arkansas Department of Education & Early Development available at https://dese.ade.arkansas.gov/Offices/learning-services/curriculum-support/mathematics-standards-and-courses.
+
+Arkansas Social Studies Academic Standards (2022) (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/62f7ea98-923a-4a31-bad0-95945e5e1c8a
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Arkansas Social Studies standards provided by Arkansas Department of Education & Early Development available at https://dese.ade.arkansas.gov/Offices/learning-services/curriculum-support/social-studies-standards-and-courses.
+
+
+California
+==========
+
+California Common Core State Standards - English Language Arts (2013) (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/c6486d6e-d7cb-11e8-824f-0242ac160002
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. California English Language Arts standards provided by California State Board of Education available at https://www.cde.ca.gov/be/st/ss/documents/finalelaccssstandards.pdf.
+
+California Common Core State Standards - Mathematics (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/c6487102-d7cb-11e8-824f-0242ac160002
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. California Mathematics standards provided by California Department of Education available at https://www.cde.ca.gov/be/st/ss/documents/ccssmathstandardaug2013.pdf.
+
+California Next Generation Science Standards (2013) (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/d2ef5b18-b034-43fa-aeeb-03357e651070
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. California Science standards provided by California State Board of Education available at https://www.cde.ca.gov/pd/ca/sc/ngssstandards.asp.
+
+History-Social Science Content Standards for California Public Schools (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/0b48fd18-41de-46f7-b40c-10f522b57193
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. California Social Studies standards provided by California State Board of Education available at https://www.cde.ca.gov/be/st/ss/documents/histsocscistnd.pdf.
+
+
+Colorado
+========
+
+Colorado Academic Standards for Science (2020) (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/e08f051b-8236-486a-b9f2-a46da59facd4
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Colorado Science standards provided by Colorado Department of Education available at https://www.cde.state.co.us/coscience/2020cas-sc-p12.
+
+Colorado Academic Standards for Social Studies (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/76b42a09-b200-488d-96c7-a86f5ed413cd
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Colorado Social Studies standards provided by Colorado Department of Education available at https://www.cde.state.co.us/cosocialstudies/cas-ss-p12-2022.
+
+Colorado Academic Standards: Mathematics (2020) (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/15efaf76-eb8f-11e9-9f9f-0242ac140002
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Colorado Mathematics standards provided by Colorado Department of Education available at https://www.cde.state.co.us/comath/statestandards.
+
+Colorado Academic Standards: Reading, Writing, and Communicating (2020) (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/15efab6b-eb8f-11e9-9f9f-0242ac140002
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Colorado English Language Arts standards provided by Colorado Department of Education available at https://www.cde.state.co.us/coreadingwriting/statestandards.
+
+
+Connecticut
+===========
+
+Connecticut K-12 Social Studies Standards (2023) (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/4e4ff8f3-9756-4870-a28e-6bf207737001
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Connecticut Social Studies standards provided by Connecticut Department of Education available at https://portal.ct.gov/-/media/sde/social-studies/socialstudiesstandards.pdf?rev=43eccfe02a944b3f82c438713245b89d&hash=F28446E81BEFDB0D6BD922B0DFFB5114.
+
+Connecticut Literacy/English Language Arts Standards (2010) (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/c6487f78-d7cb-11e8-824f-0242ac160002
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Connecticut English Language Arts standards provided by Connecticut Department of Education available at https://www.thecorestandards.org/ELA-Literacy/.
+
+Connecticut Mathematics Standards (2023) (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/c6487bda-d7cb-11e8-824f-0242ac160002
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Connecticut Mathematics standards provided by Connecticut Department of Education available at http://www.corestandards.org/Math/.
+
+Connecticut Next Generation Science Standards (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/67c31e7f-244f-492d-9393-47b8cbb628f3
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Connecticut Science standards provided by Connecticut Department of Education available at http://www.nextgenscience.org/.
+
+
+Delaware
+========
+
+Delaware English Language Arts/Literacy Standards (2010) (Adopted)
+https://de.satchelcommons.com/ims/case/v1p0/CFDocuments/c6488303-d7cb-11e8-824f-0242ac160002
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Delaware English Language Arts standards provided by Delaware Department of Education available at https://www.thecorestandards.org/ELA-Literacy/.
+
+Delaware Mathematics Standards (Adopted)
+https://de.satchelcommons.com/ /ims/case/v1p0/CFDocuments/c648867e-d7cb-11e8-824f-0242ac160002
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Delaware Mathematics standards provided by Delaware Department of Education available at http://www.corestandards.org/Math/.
+
+Delaware Next Generation Science Standards (Adopted)
+https://de.satchelcommons.com/ /ims/case/v1p0/CFDocuments/111fce86-80e4-444e-ba51-a67539ad71a7
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Delaware Science standards provided by Delaware Department of Education available at http://www.nextgenscience.org/standards.
+
+Delaware State Standards for Social Studies (Adopted)
+https://de.satchelcommons.com/ /ims/case/v1p0/CFDocuments/1ef85993-43ad-4d59-9e85-402580c6eb3c
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Delaware Social Studies standards provided by Delaware Department of Education available at https://www.doe.k12.de.us/Page/2548.
+
+
+Washington, D.C.
+================
+
+Washington, D.C. Common Core Standards - English Language Arts (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/1e042985-95ff-4aeb-9015-583b40c6db5c
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Washington D.C. English Language Arts standards provided by District of Columbia Office of the State Superintendent of Education available at https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-ELA-Standards.pdf.
+
+Washington, D.C. Common Core Standards - Mathematics (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/c31bd997-54f1-4f40-98f2-65dbe4b3a069
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Washington D.C. Mathematics standards provided by District of Columbia Office of the State Superintendent of Education available at https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf.
+
+Washington, D.C. Grades K-12 Social Studies Standards (2023) (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/bc43ca80-d505-4ab5-b638-be2ec7def4ff
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Washington D.C. Social Studies standards provided by District of Columbia Office of the State Superintendent of Education available at https://osse.dc.gov/sites/default/files/dc/sites/osse/page_content/attachments/Adopted%20Standards%20%28July%202023%29.pdf.
+
+Washington, D.C. Next Generation Science Standards (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/1587a7d1-aaa5-4ac9-a443-4d8a98efe58f
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Washington D.C. Science standards provided by District of Columbia Office of the State Superintendent of Education available at https://osse.dc.gov/service/next-generation-science-standards-ngss-page.
+
+
+Florida
+=======
+
+English Language Arts (B.E.S.T.) (Adopted)
+https://www.cpalms.org/Public/ims/case/v1p1/CFDocuments/57a98ac7-8878-4212-a321-94b9890bca02.json
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Florida English Language Arts standards provided by CPALMS available at https://www.cpalms.org.
+
+Mathematics (B.E.S.T.) (Adopted)
+https://www.cpalms.org/Public/ims/case/v1p1/CFDocuments/56a98ac7-8878-4212-a321-94b9890bca02.json
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Florida Mathematics standards provided by CPALMS available at https://www.cpalms.org.
+
+Science (Adopted)
+https://www.cpalms.org/Public/ims/case/v1p1/CFDocuments/1da98ac7-8878-4212-a321-94b9890bca02.json
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Florida Science standards provided by CPALMS available at https://www.cpalms.org.
+
+Social Studies (Adopted)
+https://www.cpalms.org/Public/ims/case/v1p1/CFDocuments/20a98ac7-8878-4212-a321-94b9890bca02.json
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Florida Social Studies standards provided by CPALMS available at https://www.cpalms.org.
+
+
+Georgia
+=======
+
+English Language Arts - Georgia Department of Education (Adopted)
+https://case.georgiastandards.org/ims/case/v1p0/CFDocuments/391c3abe-c1ec-4a4a-a942-c9e152b35102
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Georgia English Language Arts standards are provided by the Georgia Department of Education, which asserts a CC BY-NC-SA license.
+
+Georgia’s K-12 Mathematics Standards (SY2023-2024) (Adopted)
+https://case.georgiastandards.org/ims/case/v1p1/CFDocuments/e9dd7229-3558-4df2-85c6-57b8938f6180
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Georgia Mathematics standards are provided by the Georgia Department of Education, which asserts a CC BY-NC-SA license.
+
+Science - Georgia Standards of Excellence (Adopted)
+https://case.georgiastandards.org/ims/case/v1p1/CFDocuments/27a08dc6-416e-11e7-ba71-02bd89fdd987
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Georgia Science standards are provided by the Georgia Department of Education, which asserts a CC BY-NC-SA license.
+
+Social Studies - Georgia Department of Education (Adopted)
+https://case.georgiastandards.org/ims/case/v1p1/CFDocuments/a446e74c-463e-11e7-94f5-b49cee8b2d8c
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Georgia Social Studies standards are provided by the Georgia Department of Education, which asserts a CC BY-NC-SA license.
+
+
+Hawaii
+======
+
+Hawai'i Common Core Standards for English Language Arts (2024) (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/14e9ac2e-38e7-46d1-98bf-473311dc9beb
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Hawaii English Language Arts standards provided by Hawaiʻi State Department of Education available at https://www.hawaiipublicschools.org/TeachingAndLearning/StudentLearning/Pages/standards.aspx.
+
+Hawai'i Common Core State Standards for Mathematics (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/c608afbe-d7cb-11e8-824f-0242ac160002
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Hawaii Mathematics standards provided by Hawaiʻi State Department of Education, available at https://www.hawaiipublicschools.org/TeachingAndLearning/StudentLearning/Pages/standards.aspx.
+
+Hawai'i Next Generation Science Standards (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/8f7aac52-16e5-431b-ad3b-0dde1861a149
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Hawaii Science standards provided by Hawaiʻi State Department of Education available at https://www.hawaiipublicschools.org/TeachingAndLearning/StudentLearning/Pages/standards.aspx.
+
+Hawaiʻi Core Standards in Social Studies (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/ea215d39-7654-49ec-9c58-4cfb5a2bb3ba
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Hawaii Social Studies standards provided by Hawaiʻi State Department of Education available at https://www.hawaiipublicschools.org/TeachingAndLearning/StudentLearning/Pages/standards.aspx.
+
+
+Idaho
+=====
+
+Idaho Content Standards English Language Arts/Literacy (2022) (Adopted)
+https://nest.edu.idaho.gov/ims/case/v1p0/CFDocuments/45f2d312-329c-4fdc-9310-f7a48224d739
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Idaho English Language Arts standards provided by Idaho State Department of Education, available at https://www.sde.idaho.gov/topics/admin-rules/files/negotiated-rulemaking/Idaho-K-12-State-Standards-for-ELA-Literacy.pdf.
+
+Idaho Content Standards Mathematics (2022) (Adopted)
+https://nest.edu.idaho.gov/ims/case/v1p0/CFDocuments/b0cbf115-1e03-4d51-b96b-7af902d9a229
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Idaho Mathematics standards provided by Idaho State Department of Education available at https://www.sde.idaho.gov/topics/admin-rules/files/negotiated-rulemaking/Idaho-K-12-State-Standards-for-Mathematics.pdf.
+
+Idaho Content Standards Science (2022) (Adopted)
+https://nest.edu.idaho.gov/ims/case/v1p0/CFDocuments/56dbd92c-0e7c-472a-90a9-e7ceecd14612
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Idaho Science standards provided by Idaho State Department of Education available at https://www.sde.idaho.gov/academic/shared/science/ics-science-legislative.pdf.
+
+Idaho Content Standards Social Studies (2022) (Adopted)
+https://nest.edu.idaho.gov/ims/case/v1p0/CFDocuments/028ba529-227c-4ea9-9499-b52adeda9cec
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Idaho Social Studies standards provided by Idaho State Department of Education available at https://sde.idaho.gov/academic/shared/social-studies/ICS-Social-Studies.pdf.
+
+
+Illinois
+========
+
+Illinois Learning Standards (ILS) for English Language Arts (ELA) (Adopted)
+https://casestandards.cps.edu/ims/case/v1p0/CFDocuments/c64891a3-d7cb-11e8-824f-0242ac160002
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Illinois English Language Arts standards provided by Illinois State Board of Education available at https://www.isbe.net/Documents/ela-standards.pdf.
+
+Illinois Learning Standards (ILS) for Science (Adopted)
+https://casestandards.cps.edu/ims/case/v1p0/CFDocuments/189719e9-90f1-4af4-b8fb-d74d12e5c4e7
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Illinois Science standards provided by Illinois State Board of Education available at https://www.isbe.net/Documents/Il-Learning-Standards-Science.pdf.
+
+Illinois Learning Standards (ILS) for Social Science (2022) (Adopted)
+https://casestandards.cps.edu/ims/case/v1p0/CFDocuments/eeeca97c-e5ad-494b-a191-23a62960bcf8
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Illinois Social Studies standards provided by Illinois State Board of Education available at https://drive.google.com/file/d/17GdPpFceW85Q0cQHgQtc7CV8jki9wRhU/view.
+
+Illinois Learning Standards (ILS) in Math (Adopted)
+https://casestandards.cps.edu/ims/case/v1p0/CFDocuments/c6489520-d7cb-11e8-824f-0242ac160002
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Illinois Mathematics standards provided by Illinois State Board of Education available at https://www.isbe.net/Documents/math-standards.pdf.
+
+
+Indiana
+=======
+
+2023 Indiana Academic Standards for English/Language Arts (Draft)
+https://api.resourcehub.in.gov/server/api/v1/IDOE1/ims/case/v1p0/CFDocuments/49b9d76e-ee5a-42ed-bced-2330de87d6c8
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Indiana English Language Arts standards provided by Indiana Department of Education available at https://www.doe.in.gov/standards/englishlanguage-arts.
+
+2023 Indiana Academic Standards for Mathematics (Draft)
+https://api.resourcehub.in.gov/server/api/v1/IDOE1/ims/case/v1p0/CFDocuments/a7c06bbe-1bfd-4dde-8f6c-75f3aa09c4af
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Indiana Mathematics standards provided by Indiana Department of Education available at https://www.doe.in.gov/standards/mathematics.
+
+2023 Indiana Academic Standards for Science (Adopted)
+https://api.resourcehub.in.gov/server/api/v1/IDOE1/ims/case/v1p0/CFDocuments/56e8eccc-2892-4208-8dda-53a3efd6fad3
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Indiana Science standards provided by Indiana Department of Education.
+
+2023 Indiana Academic Standards for Social Studies (Adopted)
+https://api.resourcehub.in.gov/server/api/v1/IDOE1/ims/case/v1p0/CFDocuments/93d70c43-1b3c-4671-a062-bafe92c5ae03
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Indiana Social Studies standards provided by Indiana Department of Education available at https://www.doe.in.gov/standards/social-studies.
+
+
+Iowa
+====
+
+Iowa Academic Standards for Mathematics (2024) (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/df958208-cf73-47dc-bd23-cb4a58b886ba
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Iowa Mathematics standards provided by Iowa Department of Education available at https://educate.iowa.gov/media/9845/download?inline=.
+
+Iowa Academic Standards for Science (2025) (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/2ce4747e-1309-441b-af1c-4a12bde27d57
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Iowa Science standards provided by Iowa Department of Education available at https://educate.iowa.gov/media/8211/download?inline.
+
+Iowa Academic Standards for Social Studies (2026) (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/99c31d61-0e8b-4c7c-af97-6a239d21f48f
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Iowa Social Studies standards provided by Iowa Department of Education available at https://educate.iowa.gov/media/5527/download?inline.
+
+Iowa English Language Arts & Literacy in History/Social Studies, Science, and Technical Subjects (2024) (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/466ed0fb-5e62-4f64-a859-266baafec15a
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Iowa English Language Arts standards provided by Iowa Department of Education available at https://educate.iowa.gov/media/8158/download?inline=.
+
+
+Kansas
+======
+
+Kansas History, Government, and Social Studies Standards (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/7a9c8661-6a6c-46c0-8479-0a235ec7b24c
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Kansas Social Studies standards provided by Kansas State Department of Education available at https://www.ksde.gov/Agency/Division-of-Learning-Services/Career-Standards-and-Assessment-Services/Content-Area-F-L/History-Government-and-Social-Studies.
+
+Kansas Mathematics Standards (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/c649d99c-d7cb-11e8-824f-0242ac160002
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Kansas Mathematics standards provided by Kansas State Department of Education available at https://drive.google.com/file/d/1n51F44Tl6malnJZVhGCabKhfKSqsiarU/view.
+
+Kansas Science Standards (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/23ed8584-1f20-4932-9af8-9dbbc30ca2e8
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Kansas Science standards provided by Kansas State Department of Education available at https://community.ksde.gov/science/KansasScienceStandards/KSScienceStandards.aspx.
+
+Kansas Standards for English Language Arts (2023) (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/033110fd-35c3-407e-abb5-535512598ba2
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Kansas English Language Arts standards provided by Kansas State Department of Education available at https://community.ksde.gov/ela/Home.aspx.
+
+
+Kentucky
+========
+
+Kentucky Academic Standards: Mathematics (2019) (Adopted)
+https://ky.satchelcommons.com/ims/case/v1p0/CFDocuments/15efb3f5-eb8f-11e9-9f9f-0242ac140002
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Kentucky Mathematics standards provided by Kentucky Department of Education available at https://education.ky.gov/curriculum/standards/kyacadstand/Documents/Kentucky_Academic_Standards_Mathematics.pdf.
+
+Kentucky Academic Standards: Reading and Writing (2025) (Adopted)
+https://ky.satchelcommons.com/ims/case/v1p0/CFDocuments/5583fec3-c4a5-46e7-b8f2-ce38a58c928c
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Kentucky English Language Arts standards provided by Kentucky Department of Education available at https://education.ky.gov/curriculum/standards/kyacadstand/Documents/Kentucky_Academic_Standards_Reading_and_Writing.pdf.
+
+Kentucky Academic Standards: Science (2022) (Adopted)
+https://ky.satchelcommons.com/ims/case/v1p0/CFDocuments/9594038a-093b-11ee-9abb-0242c0a82003
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Kentucky Science standards provided by Kentucky Department of Education available at https://education.ky.gov/curriculum/standards/kyacadstand/Documents/Kentucky_Academic_Standards_for_Science_2022.pdf.
+
+Kentucky Academic Standards: Social Studies (2022) (Adopted)
+https://ky.satchelcommons.com/ims/case/v1p0/CFDocuments/51ab2ae2-688d-11ea-911c-0242c0a83003
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Kentucky Social Studies standards provided by Kentucky Department of Education available at https://education.ky.gov/curriculum/standards/kyacadstand/Documents/Kentucky_Academic_Standards_for_Social_Studies.pdf.
+
+
+Louisiana
+=========
+
+Louisiana Student Standards for English Language Arts (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/c6493f4d-d7cb-11e8-824f-0242ac160002
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Louisiana English Language Arts standards provided by Louisiana Department of Education available at https://www.louisianabelieves.com/docs/default-source/teacher-toolbox-resources/k-12-ela-standards.pdf.
+
+Louisiana Student Standards for Mathematics (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/c64942d8-d7cb-11e8-824f-0242ac160002
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Louisiana Mathematics standards provided by Louisiana Department of Education available at https://www.louisianabelieves.com/docs/default-source/teacher-toolbox-resources/louisiana-student-standards-for-k-12-math.pdf?sfvrsn=2.
+
+Louisiana Student Standards for Science (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/fd7f05b4-f1d0-46f5-892e-77258dd06296
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Louisiana Science standards provided by Louisiana Department of Education available at https://www.louisianabelieves.com/resources/library/academic-standards.
+
+Louisiana Student Standards for Social Studies (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/e97697c5-0d43-465c-9e6a-a0f6daeee7c7
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Louisiana Social Studies standards provided by Louisiana Department of Education available at https://www.louisianabelieves.com/docs/default-source/academic-curriculum/k-12-louisiana-student-standards-for-social-studies.pdf?sfvrsn=df396518_34.
+
+
+Maine
+=====
+
+Maine Learning Results - English Language Arts (2020) (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/b4f319c2-1844-11eb-8a57-0242c0a85003
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Maine English Language Arts standards provided by Maine Department of Education available at https://www.maine.gov/doe/learning/standards/ela/review.
+
+Maine Learning Results - Mathematics K-12 (2020) (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/2094f59e-0e57-11eb-8494-0242c0a84003
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Maine Mathematics standards provided by Maine Department of Education available at https://www.maine.gov/doe/learning/content/mathematics/learningresults.
+
+Maine Learning Results for Social Studies (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/42d65f35-8e33-433b-8089-258e7c81b70b
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Maine Social Studies standards provided by Maine Department of Education available at https://www.maine.gov/doe/learning/content/socialstudies/standards.
+
+Maine Science Standards (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/80c7e624-8474-4b5a-84b0-c37c9c3d61e8
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Maine Science standards provided by Maine Department of Education available at https://www.maine.gov/doe/index.php/learning/content/science/review.
+
+
+Maryland
+========
+
+Maryland College and Career Ready Standards for ELA (2025) (Pending Implementation)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/f25039aa-bb0a-44a2-9855-e184d95758cb
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Maryland English Language Arts standards provided by Maryland Department of Education available at http://marylandpublicschools.org/programs/Pages/ELA/index.aspx.
+
+Maryland Science Standards (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/2ed14e66-8812-11eb-9920-0242ac190003
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Maryland Science standards provided by Maryland Department of Education.
+
+Maryland Social Studies Frameworks (2025) (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/7c66ba6e-32f1-4020-bbaf-ec9341e35412
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Maryland Social Studies standards provided by Maryland Department of Education available at https://marylandpublicschools.org/about/pages/dcipl/index_fw.aspx.
+
+Revised Maryland College and Career Ready Standards for Mathematics (2025) (Pending Implementation)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/f6022493-94b7-4bf0-b9eb-6e8f9dd01674
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Maryland Mathematics standards provided by Maryland Department of Education available at http://marylandpublicschools.org/about/Pages/DCAA/Math/MCCRSM.aspx.
+
+
+Massachusetts
+=============
+
+Massachusetts Curriculum Framework for English Language Arts and Literacy (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/c607e8f1-d7cb-11e8-824f-0242ac160002
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Massachusetts English Language Arts standards provided by Massachusetts Department of Elementary & Secondary Education available at http://www.doe.mass.edu/frameworks/ela/2017-06.pdf.
+
+Massachusetts Curriculum Framework for History and Social Studies (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/cb27df8f-02b7-4b53-a6b8-4deffd7c33c3
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Massachusetts Social Studies standards provided by Massachusetts Department of Elementary & Secondary Education available at https://www.doe.mass.edu/frameworks/hss/2018-12.pdf.
+
+Massachusetts Curriculum Framework for Mathematics (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/c607d627-d7cb-11e8-824f-0242ac160002
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Massachusetts Mathematics standards provided by Massachusetts Department of Elementary & Secondary Education available at http://www.doe.mass.edu/frameworks/math/2017-06.pdf.
+
+Massachusetts Science and Technology/Engineering Framework (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/38542f25-9335-4099-bc86-19c23f23b4c4
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Massachusetts Science standards provided by Massachusetts Department of Elementary & Secondary Education available at https://www.doe.mass.edu/frameworks/scitech/2016-04.pdf.
+
+
+Michigan
+========
+
+Michigan K-12 Standards English Language Arts (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/c648bb7e-d7cb-11e8-824f-0242ac160002
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Michigan English Language Arts standards provided by Michigan Department of Education available at https://www.michigan.gov/documents/mde/MDE_ELA_Standards_599599_7.pdf.
+
+Michigan K-12 Standards Mathematics (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/c648c128-d7cb-11e8-824f-0242ac160002
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Michigan Mathematics standards provided by Michigan Department of Education available at https://www.michigan.gov/documents/mde/K-12_MI_Math_Standards_REV_470033_7_550413_7.pdf.
+
+Michigan K-12 Standards for Social Studies (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/d3ef043f-ddf4-4712-ab31-b89be5065bfa
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Michigan Social Studies standards provided by Michigan Department of Education available at https://www.michigan.gov/-/media/Project/Websites/mde/Academic-Standards/Social_Studies_Standards.pdf?rev=4bab170dd4114e2dbce578723b37ca63.
+
+Michigan Science Standards (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/21a7b3e7-b673-4d16-bece-54aee3f11749
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Michigan Science standards provided by Michigan Department of Education available at https://www.michigan.gov/mde/-/media/Project/Websites/mde/Literacy/Content-Standards/Science_Standards.pdf?rev=30bad7c0cbc048ceabb5548669b2d76a&hash=7E6FE20EA3F051673EC3B27ABF14FD96.
+
+
+Minnesota
+=========
+
+Minnesota Academic Standards in Mathematics (2022) (Pending Implementation)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/9de160c9-86a9-4b73-8792-c6f9d580fbe1
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Minnesota Mathematics standards provided by Minnesota Department of Education available at https://education.mn.gov/MDE/dse/stds/Math/.
+
+Minnesota Academic Standards in Science (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/ee0bb47c-66b9-4d16-bd24-a7343e2337bd
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Minnesota Science standards provided by Minnesota Department of Education available at https://education.mn.gov/mdeprod/idcplg?IdcService=GET_FILE&dDocName=PROD059214&RevisionSelectionMethod=latestReleased&Rendition=primary.
+
+Minnesota K–12 Academic Standards in English Language Arts (2020) (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/274b4dcc-6566-4d62-9d3a-d2c150ad070b
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Minnesota English Language Arts standards provided by Minnesota Department of Education available at https://education.mn.gov/MDE/dse/stds/ela/.
+
+Minnesota K–12 Academic Standards in Social Studies (2021) (Pending Implementation)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/f6632fd0-33c6-4a43-bf2e-f0b3d1ba8698
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Minnesota Social Studies standards provided by Minnesota Department of Education available at https://education.mn.gov/MDE/dse/stds/soc/.
+
+
+Mississippi
+===========
+
+Mississippi College and Career Readiness Standards Mathematics (2025) (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/361c56ac-2690-4704-a2f4-16d964740bef
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Mississippi Mathematics standards provided by Mississippi Department of Education available at https://mdek12.org/wp-content/uploads/sites/38/2025/07/CCRS-MATH-2025-ADA-Version-FINAL-July-14-2025.pdf.
+
+Mississippi College and Career Readiness Standards for Science (2018) (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/70cdcdad-2e7f-438d-95b5-9bab17bc472d
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Mississippi Science standards provided by Mississippi Department of Education available at https://www.mdek12.org/sites/default/files/documents/Secondary%20Ed/2018-ms_ccrs---sci_k-12_final_20171006.pdf.
+
+Mississippi College and Career Readiness Standards for Social Studies (2022) (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/3569dfd4-b3fc-43f9-b9dc-fe5008747fad
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Mississippi Social Studies standards provided by Mississippi Department of Education available at https://www.mdek12.org/sites/default/files/Offices/Secondary%20Ed/Social%20Studies/mde_ccrs_social_studies_standards_final_filing_jan_25_2023.pdf.
+
+Mississippi College- and Career- Readiness Standards English Language Arts (2025) (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/278ddf91-ce67-4616-99fe-3aca51f10674
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Mississippi English Language Arts standards provided by Mississippi Department of Education available at https://mdek12.org/wp-content/uploads/sites/38/2025/07/2025_MS_CCRS_for_ELA.pdf.
+
+
+Missouri
+========
+
+Missouri Learning Standards: English Language Arts (2016) (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/c63aabba-d7cb-11e8-824f-0242ac160002
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Missouri English Language Arts standards provided by Missouri Department of Elementary and Secondary Education available at https://dese.mo.gov/college-career-readiness/curriculum/english-language-arts.
+
+Missouri Learning Standards: Mathematics (2016) (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/c63aaddb-d7cb-11e8-824f-0242ac160002
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Missouri Mathematics standards provided by Missouri Department of Elementary and Secondary Education available at https://dese.mo.gov/college-career-readiness/curriculum/mathematics.
+
+Missouri Learning Standards: Science (2016) (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/d9f6458a-fd27-4daf-987b-e2e925fa4e54
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Missouri Science standards provided by Missouri Department of Elementary and Secondary Education available at https://dese.mo.gov/college-career-readiness/curriculum/missouri-learning-standards.
+
+Missouri Learning Standards: Social Studies (2016) (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/ef106d0a-ed75-4d87-a737-de1ea5bef9ca
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Missouri Social Studies standards provided by Missouri Department of Elementary and Secondary Education available at https://dese.mo.gov/college-career-readiness/curriculum/missouri-learning-standards.
+
+
+Montana
+=======
+
+Montana Content Standards for English Language Arts and Literacy 2011 (Adopted)
+https://mt-satchel.commongoodlt.com/ims/case/v1p0/CFDocuments/c648c5d7-d7cb-11e8-824f-0242ac160002
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Montana English Language Arts standards provided by Montana Office of Public Instruction available at https://opi.mt.gov/Educators/Teaching-Learning/K-12-Content-Standards/English-Language-Arts-Literacy-Standards#97822720-montana-ela-standards.
+
+Montana Content Standards for Social Studies (2021) (Adopted)
+https://mt-satchel.commongoodlt.com/ims/case/v1p0/CFDocuments/392f064e-22d4-11eb-938e-0242c0a85003
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Montana Social Studies standards provided by the Montana Office of Public Instruction available at https://opi.mt.gov/LinkClick.aspx?fileticket=H__-zd2JtZA%3d&portalid=182.
+
+Montana Mathematics Content Standards (2026) (Adopted)
+https://satchel.commongoodlt.com/ims/case/v1p0/CFDocuments/75445e31-3965-40c2-9e6d-465c3324dc87
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Montana Mathematics standards provided by Montana Office of Public Instruction available at https://opi.mt.gov/LinkClick.aspx?fileticket=LX4xH9yw3jg%3d&portalid=182.
+
+Montana Science Content Standards 2016 (Adopted)
+https://mt-satchel.commongoodlt.com/ims/case/v1p0/CFDocuments/4b2018e0-d61b-11e9-a4e7-0242c0a82003
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Montana Science standards provided by the Montana Office of Public Instruction available at https://opi.mt.gov/LinkClick.aspx?fileticket=qHA5q8j-oGw%3d&portalid=182.
+
+
+Nebraska
+========
+
+Nebraska 2021 College and Career Ready Standards for English Language Arts (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/ea95ff88-72d7-11ec-bd31-0242ac1c0003
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Nebraska English Language Arts standards provided by Nebraska Department of Education.
+
+Nebraska Social Studies (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/9ad008ce-2bcd-437c-b8d1-0c6ed886c17e
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Nebraska Social Studies standards provided by Nebraska Department of Education available at https://www.education.ne.gov/wp-content/uploads/2019/11/Nebraska-Social-Studies-Standards-Final-11-2019.pdf.
+
+Nebraska's College and Career Ready Standards for Science (2024) (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/dccc3f97-a58a-4ec2-bea8-486ae92c9ddd
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Nebraska Science standards provided by Nebraska Department of Education available at https://www.education.ne.gov/wp-content/uploads/2025/09/Nebraska-Science-Standards_12-17-24-Update-003.pdf.
+
+Nebraska’s College and Career Ready Standards for Mathematics 2022 (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/95f5851f-48ce-4952-b5b3-c5f65d84798a
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Nebraska Mathematics standards provided by Nebraska Department of Education available at https://www.education.ne.gov/wp-content/uploads/2023/05/Nebraskas-College-and-Career-Ready-Standards-for-Mathematics-Final-062723.pdf.
+
+
+Nevada
+======
+
+Nevada Academic Content Standards for English Language Arts and Literacy (2010) (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/c648ce31-d7cb-11e8-824f-0242ac160002
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Nevada English Language Arts standards provided by Nevada Department of Education available at https://webapp-strapi-paas-prod-nde-001.azurewebsites.net/uploads/K_12_ELA_Standards_ADA_Accessible_ee73596bc7.pdf.
+
+Nevada Academic Content Standards for Mathematics (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/c648d1c5-d7cb-11e8-824f-0242ac160002
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Nevada Mathematics standards provided by Nevada Department of Education available at https://doe.nv.gov/nevada-academic-standards/math/standards/.
+
+Nevada Academic Content Standards for Science (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/866f0099-91a3-4119-b1bf-c718c7c27862
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Nevada Science standards provided by Nevada Department of Education available at https://doe.nv.gov/uploadedFiles/nde.doe.nv.gov/content/Nevada_Academic_Standards/Science/NSACCSScienceTopics.pdf.
+
+Nevada Academic Content Standards for Social Studies (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/f9e5f0da-55a4-433e-aa92-6c91e66dc25c
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Nevada Social Studies standards provided by Nevada Department of Education available at https://webapp-strapi-paas-prod-nde-001.azurewebsites.net/uploads/NVAC_Sfor_Social_Studies_ea0a1df6ac.pdf.
+
+
+New Hampshire
+=============
+
+K-12 New Hampshire Social Studies Curriculum Framework (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/822e5a6e-bcb0-45b8-bb82-a2c88d5b4bb7
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. New Hampshire Social Studies standards provided by New Hampshire Department of Education available at https://www.education.nh.gov/sites/g/files/ehbemt326/files/inline-documents/standards-socialstudies-framework.pdf.
+
+New Hampshire English Language Arts/Literacy Standards (2010) (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/c648d542-d7cb-11e8-824f-0242ac160002
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. New Hampshire English Language Arts standards provided by New Hampshire Department of Education available at https://www.thecorestandards.org/ELA-Literacy/.
+
+New Hampshire K-12 Mathematics Standards (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/c648d8ba-d7cb-11e8-824f-0242ac160002
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. New Hampshire Mathematics standards provided by New Hampshire Department of Education available at http://www.corestandards.org/Math/.
+
+New Hampshire Next Generation Science Standards (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/b6a866cf-e837-426e-bdd8-25fe88e3f454
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. New Hampshire Science standards provided by New Hampshire Department of Education available at https://www.education.nh.gov/sites/g/files/ehbemt326/files/inline-documents/standards-science.pdf.
+
+
+New Jersey
+==========
+
+2020 New Jersey Student Learning Standards for Social Studies (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/4986bf5b-89b9-4d58-8ee7-2a840f071c54
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. New Jersey Social Studies standards provided by New Jersey Department of Education available at https://www.nj.gov/education/standards/socst/docs/2020NJSLS-SS_by_GradeBand.pdf.
+
+New Jersey Student Learning Standards English Language Arts  (2023) (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/792b94da-70a2-4f37-9d3c-fcc21b98a5fb
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. New Jersey English Language Arts standards provided by New Jersey Department of Education available at https://www.nj.gov/education/standards/ela/2023/.
+
+New Jersey Student Learning Standards for Mathematics (2023) (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/3045a812-e0ee-4b0f-922a-ba3439c513a6
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. New Jersey Mathematics standards provided by New Jersey Department of Education available at https://www.nj.gov/education/standards/math/Docs/2016NJSLS-M_K-12.pdf.
+
+New Jersey Student Learning Standards: Science K-12 (2026) (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/80aece86-3396-4783-9a3c-0a489f48bf9b
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. New Jersey Science standards provided by New Jersey Department of Education available at https://www.nj.gov/education/standards/science/Docs/NJSLS-Science_K-12.pdf.
+
+
+New Mexico
+==========
+
+New Mexico Content Standards for English Language Arts (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/c648dcb9-d7cb-11e8-824f-0242ac160002
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. New Mexico English Language Arts standards provided by New Mexico Public Education Department available at https://webnew.ped.state.nm.us/bureaus/instructional-materials/new-mexico-content-standards/.
+
+New Mexico Content Standards for Mathematics (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/c648e049-d7cb-11e8-824f-0242ac160002
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. New Mexico Mathematics standards provided by New Mexico Public Education Department available at http://www.corestandards.org/Math/.
+
+New Mexico STEM Ready! Science Standards (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/ad431d86-c7f1-4b27-9140-c6e8e71c21bb
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. New Mexico Science standards provided by New Mexico Public Education Department available at https://web.ped.nm.gov/bureaus/math-and-science-bureau/nm-stem-ready-science/nm-stem-ready-science-standards/.
+
+New Mexico Social Studies Standards (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/31a8f4e3-125e-410e-9cef-4123c66128ce
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. New Mexico Social Studies standards provided by New Mexico Public Education Department available at https://web.ped.nm.gov/wp-content/uploads/2025/01/NM-Standards-508.pdf.
+
+
+New York
+========
+
+New York State Next Generation English Language Arts Learning Standards (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/c649cfd7-d7cb-11e8-824f-0242ac160002
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. New York English Language Arts standards provided by New York State Education Department available at http://www.nysed.gov/common/nysed/files/programs/curriculum-instruction/nys-next-generation-ela-standards.pdf.
+
+New York State Next Generation Mathematics Learning Standards (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/c649d172-d7cb-11e8-824f-0242ac160002
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. New York Mathematics standards provided by New York State Education Department available at http://www.nysed.gov/common/nysed/files/programs/curriculum-instruction/nys-next-generation-mathematics-p-12-standards.pdf.
+
+New York State P-12 Science Learning Standards (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/9a18115e-68a7-4db3-a667-911e7347ca14
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. New York Science standards provided by New York State Education Department available at http://www.nysed.gov/curriculum-instruction/science-learning-standards.
+
+New York State Social Studies Learning Standards and K-12 Social Studies Framework (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/8c9c05bc-fa27-400e-8395-8350532912f4
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. New York Social Studies standards provided by New York State Education Department available at http://www.nysed.gov/curriculum-instruction/k-12-social-studies-framework.
+
+
+North Carolina
+==============
+
+English Language Arts: North Carolina Standard Course of Study (2017) (Adopted)
+https://nc-satchel.commongoodlt.com/ims/case/v1p0/CFDocuments/c649d674-d7cb-11e8-824f-0242ac160002
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. North Carolina English Language Arts standards provided by North Carolina Department of Public Instruction available at https://www.dpi.nc.gov/districts-schools/classroom-resources/office-teaching-and-learning/standard-course-study/english-language-arts/standard-course-study-supporting-resources#2017Standards-8779.
+
+Mathematics: North Carolina Standard Course of Study (2017 - 2019) (Adopted)
+https://nc-satchel.commongoodlt.com/ims/case/v1p0/CFDocuments/c649d809-d7cb-11e8-824f-0242ac160002
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. North Carolina Mathematics standards provided by North Carolina Department of Public Instruction available at https://www.dpi.nc.gov/districts-schools/classroom-resources/office-teaching-and-learning/standard-course-study/mathematics/standard-course-study-supporting-resources.
+
+Science: North Carolina Standard Course of Study (2023) (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/47e89cb5-3293-47d2-a002-92373efd6b7a
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. North Carolina Science standards provided by North Carolina Department of Public Instruction available at https://www.dpi.nc.gov/districts-schools/classroom-resources/office-teaching-and-learning/standard-course-study/science/standard-course-study-supporting-resources.
+
+Social Studies: North Carolina Standard Course of Study (2021) (Adopted)
+https://satchel.commongoodlt.com/ims/case/v1p0/CFDocuments/50a88167-d6f5-41ea-a6c1-ee1ea83b6820
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. North Carolina Social Studies standards provided by North Carolina Department of Public Instruction available at https://www.dpi.nc.gov/districts-schools/classroom-resources/office-teaching-and-learning/standard-course-study/social-studies/standard-course-study-supporting-resources.
+
+
+North Dakota
+============
+
+2023 North Dakota English Language Arts Content Standards (Adopted)
+https://case.nd.gov/uri/6cb49550-0f81-11ee-bc59-0242ac160002
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. North Dakota English Language Arts standards provided by North Dakota Department of Public Instruction.
+
+2023 North Dakota Mathematics Content Standards (Adopted)
+https://case.nd.gov/uri/35e500e6-1f49-11ee-8722-0242ac1f0003
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. North Dakota Mathematics standards provided by North Dakota Department of Public Instruction.
+
+North Dakota Science Content Standards (Adopted)
+https://case.nd.gov/uri/dad9ab80-cc25-11ea-9c1f-0242c0a84003
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. North Dakota Science standards provided by North Dakota Department of Public Instruction available at https://www.nd.gov/dpi/sites/www/files/documents/Academic%20Support/FINAL%20ND%20Science%20Content%20Standards_rev2.12.10.19.pdf.
+
+North Dakota Social Studies Content Standards (Adopted)
+https://case.nd.gov/uri/e3cc2a48-bfc2-11ea-8eed-0242c0a84003
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. North Dakota Social Studies standards provided by North Dakota Department of Public Instruction available at https://www.nd.gov/dpi/sites/www/files/documents/Academic%20Support/Final%20Social_Studies_Content%20Standards_Rev5_6.3.2020.pdf.
+
+
+Ohio
+====
+
+Ohio Learning Standards for English Language Arts (2017) (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/c648e3cc-d7cb-11e8-824f-0242ac160002
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Ohio English Language Arts standards provided by Ohio Department of Education available at http://education.ohio.gov/getattachment/Topics/Learning-in-Ohio/English-Language-Art/English-Language-Arts-Standards/ELA-Learning-Standards-2017.pdf.aspx?lang=en-US.
+
+Ohio Learning Standards for Mathematics (2017) (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/c63b33bf-d7cb-11e8-824f-0242ac160002
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Ohio Mathematics standards provided by Ohio Department of Education available at http://education.ohio.gov/getattachment/Topics/Learning-in-Ohio/Mathematics/Ohio-s-Learning-Standards-in-Mathematics/MATH-Standards-2017.pdf.aspx.
+
+Ohio Learning Standards for Science (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/eb230a90-fa32-41a2-bb44-5e2c9d31c240
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Ohio Science standards provided by Ohio Department of Education available at https://education.ohio.gov/getattachment/Topics/Learning-in-Ohio/Science/Ohios-Learning-Standards-and-MC/SciFinalStandardsMC060719.pdf.aspx?lang=en-US.
+
+Ohio Learning Standards for Social Studies (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/043916c9-7084-4099-ae36-4407dab6caf3
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Ohio Social Studies standards provided by Ohio Department of Education available at https://education.ohio.gov/getattachment/Topics/Learning-in-Ohio/Social-Studies/Ohio-s-Learning-Standards-for-Social-Studies/Ohio-s-Learning-Standards-for-Social-Studies_01-2019.pdf.aspx?lang=en-US.
+
+
+Oklahoma
+========
+
+Oklahoma Academic Standards for English Language Arts (2021) (Adopted)
+https://ok-satchel.commongoodlt.com/ims/case/v1p0/CFDocuments/a45da16c-1268-11ec-a5a7-0242ac1a0003
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Oklahoma English Language Arts standards provided by Oklahoma State Department of Education available at https://oklahoma.gov/content/dam/ok/en/osde/documents/services/standards-learning/english-language-arts/ela-standards/2021%20Oklahoma%20Academic%20Standards%20for%20English%20Language%20Arts.pdf.
+
+Oklahoma Academic Standards for Mathematics (2022) (Adopted)
+https://ok-satchel.commongoodlt.com/ims/case/v1p0/CFDocuments/18f39bc2-ca90-11ed-998f-0242ac160003
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Oklahoma Mathematics standards provided by Oklahoma State Department of Education available at https://sde.ok.gov/sites/default/files/2022%20OAS-M%20FINAL.pdf.
+
+Oklahoma Academic Standards for Science (2026) (Pending Implementation)
+https://ok-satchel.commongoodlt.com/ims/case/v1p0/CFDocuments/f06e484d-0b6e-4138-8126-07b83f5064a0
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Oklahoma Science standards provided by Oklahoma State Department of Education available at https://oklahoma.gov/content/dam/ok/en/osde/documents/services/standards-learning/science-engineering/Final%202026%20OAS-S.pdf.
+
+Oklahoma Academic Standards for Social Studies (2019) (Adopted)
+https://ok-satchel.commongoodlt.com/ims/case/v1p0/CFDocuments/dd27a125-2d86-417d-9ade-0e15e621719b
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Oklahoma Social Studies standards provided by Oklahoma State Department of Education available at https://oklahoma.gov/education/services/standards-learning/social-studies.html.
+
+
+Oregon
+======
+
+2022 Oregon Science Standards (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/a54d4303-0691-4f6f-bb37-dbb270e9cb65
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Oregon Science standards provided by Oregon Department of Education available at https://www.oregon.gov/ode/educator-resources/standards/science/Documents/K-12%20%20Oregon%20Science%20Standards%20with%20Guidance.pdf.
+
+Oregon English Language Arts and Literacy Standards (2019) (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/beef7934-f84b-11ea-9db4-0242c0a84003
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Oregon English Language Arts standards provided by Oregon Department of Education available at https://www.oregon.gov/ode/educator-resources/standards/ELA/Pages/ELAStandards.aspx.
+
+Oregon Mathematics Standards (2021) (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/89ab583d-bebf-42f3-8fa2-d7c99cb03974
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Oregon Mathematics standards provided by Oregon Department of Education available at https://www.oregon.gov/ode/educator-resources/standards/mathematics/Documents/2021OregonMathStandards.pdf.
+
+Oregon Social Science Standards (2024) (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/caedd550-63a4-4b88-a5a4-168a7df8d83c
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Oregon Social Studies standards provided by Oregon Department of Education available at https://www.oregon.gov/ode/educator-resources/standards/socialsciences/Documents/Final2024SocialScienceStandardsACCESSIBLE.pdf.
+
+
+Pennsylvania
+============
+
+Pennsylvania Academic Standards for Civics and Government (2009-2010) (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/ee75c8d3-0d1d-4c71-a45c-e4d087981ae5
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Pennsylvania Social Studies standards provided by Common Good Learning Tools available at https://www.pdesas.org/Page/Viewer/ViewPage/11?SectionPageItemId=468.
+
+Pennsylvania Academic Standards for Economics (2009-2010) (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/baf5da65-df9f-4b6c-8009-b6e9f95231f8
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Pennsylvania Social Studies standards provided by Common Good Learning Tools available at https://www.pdesas.org/Page/Viewer/ViewPage/11?SectionPageItemId=468.
+
+Pennsylvania Academic Standards for Geography (2009-2010) (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/08ed0d82-b3c6-4343-8080-4cc172dadbbb
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Pennsylvania Social Studies standards provided by Common Good Learning Tools available at https://www.pdesas.org/Page/Viewer/ViewPage/11?SectionPageItemId=468.
+
+Pennsylvania Academic Standards for History (2009-2012) (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/41daba32-2f14-4338-92f0-a62321a2420b
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Pennsylvania Social Studies standards provided by Common Good Learning Tools available at https://www.pdesas.org/Page/Viewer/ViewPage/11?SectionPageItemId=468.
+
+Pennsylvania Core English Language Arts (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/c638bb1c-d7cb-11e8-824f-0242ac160002
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Pennsylvania English Language Arts standards provided by Pennsylvania Department of Education available at https://www.pdesas.org/Page/Viewer/ViewPage/11.
+
+Pennsylvania Core Math Standards (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/c627f1db-d7cb-11e8-824f-0242ac160002
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Pennsylvania Mathematics standards provided by Pennsylvania Department of Education available at http://static.pdesas.org/content/documents/PA%20Core%20Standards%20Mathematics%20PreK-12%20March%202014.pdf.
+
+Pennsylvania Core Standards for Reading and Writing in History and Social Studies (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/c0344c0e-7f7a-41e1-99fb-5e43c8f38846
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Pennsylvania Social Studies standards provided by Pennsylvania Department of Education available at https://www.stateboard.education.pa.gov/Documents/Regulations%20and%20Statements/State%20Academic%20Standards/PA%20Common%20Core%20-%20Appendix%20C.pdf.
+
+Pennsylvania Core Standards for Reading and Writing in Science and Technical Subjects (2014) (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/8a8cef9e-4579-4c1a-a077-ee14c16ae46f
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Pennsylvania Science standards provided by Pennsylvania Department of Education available at https://www.pdesas.org/Page/Viewer/ViewPage/11?SectionPageItemId=457.
+
+Pennsylvania Science, Technology & Engineering, and Environmental Literacy & Sustainability Standards (STEELS) (2023) (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/20b120fb-2284-474d-ab2d-3d23ca6fb78b
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Pennsylvania Science standards provided by Pennsylvania Department of Education available at https://www.pdesas.org/Page/Viewer/ViewPage/11?SectionPageItemId=457.
+
+
+Rhode Island
+============
+
+Rhode Island Core Standards for English Language Arts/Literacy (2021) (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/552d4bf4-6675-11ec-b0ca-0242ac1c0003
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Rhode Island English Language Arts standards provided by Rhode Island Department of Education available at https://ride.ri.gov/sites/g/files/xkgbur806/files/Portals/0/Uploads/Documents/Instruction-and-Assessment-World-Class-Standards/Standards/Rhode-Island-Core-Standards-ELA.June2021.pdf?ver=2021-06-22-115454-157.
+
+Rhode Island Core Standards for Mathematics (2021) (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/7fa2ac78-4b98-11ec-bd09-0242ac1a0003
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Rhode Island Mathematics standards provided by Rhode Island Department of Education available at https://ride.ri.gov/sites/g/files/xkgbur806/files/Portals/0/Uploads/Documents/Instruction-and-Assessment-World-Class-Standards/Standards/Rhode-Island-Core-Standards-V2-4.9.21.pdf?ver=2021-04-21-154246-580.
+
+Rhode Island Next Generation Science Standards (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/1d1396c5-4a7a-48e6-9692-52082cee29f8
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Rhode Island Science standards provided by Rhode Island Department of Education available at https://ride.ri.gov/sites/g/files/xkgbur806/files/Portals/0/Uploads/Documents/Instruction-and-Assessment-World-Class-Standards/Curriculum/Frameworks/RIDE-CF-Science-Version1-October2021.pdf.
+
+Rhode Island Social Studies Standards (2023) (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/a40eb59d-b230-4326-b83b-f24760df58d1
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Rhode Island Social Studies standards provided by Rhode Island Department of Education available at https://ride.ri.gov/sites/g/files/xkgbur806/files/2023-03/RhodeIsland_SocialStudiesStandards_FULL.pdf.
+
+
+South Carolina
+==============
+
+English Language Arts, K-12 (2024) South Carolina College And Career Ready Standards for English Language Arts (Adopted)
+https://standards.ed.sc.gov/ims/case/v1p0/CFDocuments/f73bc681-f953-4c40-aa76-6b1a35648b1d
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. South Carolina English Language Arts standards provided by South Carolina Department of Education available at https://www.ed.sc.gov/instruction/standards/english-language-arts/standards/2023-sc-ccr-ela-standards-approved/.
+
+Mathematics, K-12 (2025) South Carolina College and Career Ready Standards for Mathematics (Adopted)
+https://standards.ed.sc.gov/ims/case/v1p0/CFDocuments/1312c812-376e-4319-81fe-8fdfde065111
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. South Carolina Mathematics standards provided by South Carolina Department of Education available at https://ed.sc.gov/instruction/standards/mathematics/standards/2025-south-carolina-college-and-career-ready-mathematics-standards/.
+
+Science, K-12 (2021) South Carolina College and Career Ready Standards (Adopted)
+https://standards.ed.sc.gov/ims/case/v1p0/CFDocuments/392fbedd-7702-4f31-b096-f7083441ea8e
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. South Carolina Science standards provided by South Carolina Department of Education available at https://ed.sc.gov/instruction/standards/science/standards/south-carolina-college-and-career-ready-science-standards-2021-approved/.
+
+Social Studies, K-12 (2019) South Carolina College and Career Ready Standards for Social Studies (Adopted)
+https://standards.ed.sc.gov/ims/case/v1p0/CFDocuments/9975325b-a599-4a34-9f5c-dfda9240caae
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. South Carolina Social Studies standards provided by South Carolina Department of Education.
+
+
+South Dakota
+============
+
+South Dakota English Language Arts Standards (2025) (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/caffc70d-0617-4679-bc24-760a4ad172d6
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. South Dakota English Language Arts standards provided by South Dakota Department of Education available at https://doe.sd.gov/contentstandards/documents/ELAStandards-25.pdf.
+
+South Dakota Mathematics Content Standards (2018) (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/c648fd31-d7cb-11e8-824f-0242ac160002
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. South Dakota Mathematics standards provided by South Dakota Department of Education available at https://doe.sd.gov/contentstandards/math.aspx.
+
+South Dakota Science Standards (2024) (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/4b10b901-4672-4cd9-926e-cdb1b4bba2b2
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. South Dakota Science standards provided by South Dakota Department of Education available at https://doe.sd.gov/contentstandards/documents/24-SciStandards.pdf.
+
+South Dakota Social Studies Standards (2023) (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/c1afa34a-9908-4a9f-aaf5-ed00ca97907a
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. South Dakota Social Studies standards provided by South Dakota Department of Education available at https://doe.sd.gov/contentstandards/documents/SS-Standards-2023.pdf.
+
+
+Tennessee
+=========
+
+Tennessee Academic Standards for Science (2022) (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/9a0363e9-c9a6-4e32-abc0-acb0f4327ae5
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Tennessee Science standards provided by Tennessee Department of Education available at https://www.tn.gov/content/dam/tn/stateboardofeducation/documents/standards/science/New%2010-28-22%20Science%20Standards.pdf.
+
+Tennessee Academic Standards: English Language Arts (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/c607fa0c-d7cb-11e8-824f-0242ac160002
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Tennessee English Language Arts standards provided by Tennessee Department of Education available at https://www.tn.gov/content/dam/tn/stateboardofeducation/documents/massivemeetingsfolder/meetingfiles4/10-20-17_III_J_Non-Substantive_Changes_to_Math_ELA__Science_Standards_Attachment_2_-_ELA.pdf.
+
+Tennessee Mathematics Standards (2021) (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/311f286c-a083-11eb-9302-0242ac140003
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Tennessee Mathematics standards provided by Tennessee Department of Education available at https://www.tn.gov/content/dam/tn/stateboardofeducation/documents/standards/2-5-21%20III%20P%20TN%20Academic%20Standards%20for%20Mathematics%20Clean.pdf.
+
+Tennessee Social Studies Standards (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/5e92197c-8175-4bee-86a0-5191fb945902
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Tennessee Social Studies standards provided by Tennessee Department of Education available at https://www.tn.gov/content/dam/tn/education/standards/ss/Social_Studies_Standards.pdf.
+
+
+Texas
+=====
+
+Chapter 110. English Language Arts and Reading (Adopted)
+https://teks-api.texasgateway.org/ims/case/v1p0/CFDocuments/c22d9405-c1f7-51e6-9883-b3c807e67e6c
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Texas English Language Arts standards provided by Texas Education Agency available at http://ritter.tea.state.tx.us/rules/tac/chapter110.
+
+Chapter 111. Mathematics (Adopted)
+https://teks-api.texasgateway.org/ims/case/v1p0/CFDocuments/bc997e24-7f3b-5df0-a0cd-3a8ac9cf0e2e
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Texas Mathematics standards provided by Texas Education Agency available at http://ritter.tea.state.tx.us/rules/tac/chapter111.
+
+Chapter 112. Science (Adopted)
+https://teks-api.texasgateway.org/ims/case/v1p0/CFDocuments/2ccca18f-b9cf-5710-8e66-13be2b1b71ba
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Texas Science standards provided by Texas Education Agency available at http://ritter.tea.state.tx.us/rules/tac/chapter112.
+
+Chapter 113. Social Studies (Adopted)
+https://teks-api.texasgateway.org/ims/case/v1p0/CFDocuments/a5db260d-f0b9-5315-9adb-6b41f7e18947
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Texas Social Studies standards provided by Texas Education Agency available at http://ritter.tea.state.tx.us/rules/tac/chapter113.
+
+
+Utah
+====
+
+P-12 Utah State Standards for English Language Arts (2023) (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/f95534cb-50b0-44da-942e-be7bb7c6fafd
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Utah English Language Arts standards provided by Utah State Board of Education available at https://www.schools.utah.gov/curr/englishlanguagearts/_elaresources_/-English%20Language%20Arts%20Standards.pdf.
+
+Utah Core Standards for Mathematics (2016) (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/c63bc986-d7cb-11e8-824f-0242ac160002
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Utah Mathematics standards provided by Utah State Board of Education available at https://www.uen.org/core/downloadPDF.do?courseNumber=5630.
+
+Utah Core Standards for Science with Engineering Education (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/2aff59f3-ee65-4546-9ffd-717a628db98d
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Utah Science standards provided by Utah State Board of Education available at https://www.schools.utah.gov/file/e5d886e2-19c3-45a5-8364-5bcb48a63097.
+
+Utah Core State Standards for Social Studies (2022) (Adopted)
+https://satchel.commongoodlt.com/ims/case/v1p0/CFDocuments/28806a42-eadd-45c7-bdaa-b1da6a4e5328
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Utah Social Studies standards provided by Utah State Board of Education available at https://www.schools.utah.gov/curr/socialstudies.
+
+
+Vermont
+=======
+
+Vermont College, Career, and Civic Life C3 Framework for Social Studies State Standards (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/871e1e4e-ce57-4c10-b6aa-d1053b84bc08
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Vermont Social Studies standards provided by Vermont Agency of Education available at https://www.socialstudies.org/sites/default/files/c3/c3-framework-for-social-studies-rev0617.pdf.
+
+Vermont Common Core for English Language Arts (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/c64900aa-d7cb-11e8-824f-0242ac160002
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Vermont English Language Arts standards provided by Vermont Agency of Education available at https://www.thecorestandards.org/ELA-Literacy/.
+
+Vermont Common Core for Mathematics (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/c64906b8-d7cb-11e8-824f-0242ac160002
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Vermont Mathematics standards provided by Vermont Agency of Education available at https://education.vermont.gov/student-learning/content-areas/mathematics.
+
+Vermont Next Generation Science Standards (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/f5e0c664-4c97-4919-bed9-27c2ab61db0e
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Vermont Science standards provided by Vermont Agency of Education available at https://education.vermont.gov/student-learning/content-areas/science.
+
+
+Virginia
+========
+
+English Standards of Learning for Virginia Public Schools (2024) (Adopted)
+https://va.satchelcommons.com/ims/case/v1p0/CFDocuments/06f770cb-67f7-4a1a-9c70-5e9f6510e5b7
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Virginia English Language Arts standards provided by the Virginia Department of Education available at https://www.doe.virginia.gov/home/showpublisheddocument/53643/638499760936600000.
+
+History and Social Science Standards of Learning for Virginia (2023) (Adopted)
+https://va.satchelcommons.com/ims/case/v1p0/CFDocuments/e8dde36f-6397-4e02-b644-e356ef4c6223
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Virginia Social Studies standards provided by the Virginia Department of Education available at https://www.doe.virginia.gov/teaching-learning-assessment/k-12-standards-instruction/history-and-social-science/standards-of-learning-1276.
+
+Mathematics Standards of Learning for Virginia Public Schools (2023) (Adopted)
+https://va.satchelcommons.com/ims/case/v1p0/CFDocuments/c1ae0acd-cf15-429a-ae61-afc0a1a2480a
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Virginia Mathematics standards provided by the Virginia Department of Education available at https://www.doe.virginia.gov/home/showpublisheddocument/48908/638603404953130000.
+
+Science Standards of Learning for Virginia Public Schools (2018) (Adopted)
+https://va.satchelcommons.com/ims/case/v1p0/CFDocuments/f228b6ac-1313-11eb-80c4-0242c0a84003
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Virginia Science standards provided by the Virginia Department of Education available at https://www.doe.virginia.gov/teaching-learning-assessment/k-12-standards-instruction/science/standards-of-learning.
+
+
+Washington
+==========
+
+Washington State K-12 English Language Arts Learning Standards (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/c6490c75-d7cb-11e8-824f-0242ac160002
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Washington English Language Arts standards provided by Washington Office of Superintendent of Public Instruction available at http://www.corestandards.org/ELA-Literacy/.
+
+Washington State K-12 Mathematics Learning Standards (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/c6491155-d7cb-11e8-824f-0242ac160002
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Washington Mathematics standards provided by Washington Office of Superintendent of Public Instruction available at http://www.corestandards.org/Math/.
+
+Washington State K-12 Science Learning Standards (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/4d1ac0d2-bd30-4d4e-9d04-76d3bbc34740
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Washington Science standards provided by Washington Office of Superintendent of Public Instruction available at https://www.k12.wa.us/student-success/resources-subject-area/science/science-k%E2%80%9312-learning-standards.
+
+Washington State K-12 Social Studies Learning Standards (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/d2b0c565-1b70-4e28-b43d-119723eb5e2d
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Washington Social Studies standards provided by Washington Office of Superintendent of Public Instruction available at https://www.k12.wa.us/student-success/resources-subject-area/social-studies/social-studies-learning-standards.
+
+
+West Virginia
+=============
+
+West Virginia College- and Career-Readiness Standards for English Language Arts (2020) (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/007ee49d-4aae-4de0-ba88-d960094dc704
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. West Virginia English Language Arts standards provided by West Virginia Department of Education available at https://apps.sos.wv.gov/adlaw/csr/readfile.aspx?DocId=53436&Format=PDF.
+
+West Virginia College- and Career-Readiness Standards for Mathematics (2024) (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/01a46111-26f5-4a76-a984-347310c96d8d
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. West Virginia Mathematics standards provided by West Virginia Department of Education available at https://apps.sos.wv.gov/adlaw/csr/readfile.aspx?DocId=56641&Format=PDF.
+
+West Virginia College- and Career-Readiness Standards for Science (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/93fc34d5-71ee-4363-8188-3fb7f9c097a8
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. West Virginia Science standards provided by West Virginia Department of Education available at https://apps.sos.wv.gov/adlaw/csr/readfile.aspx?DocId=54673&Format=PDF.
+
+West Virginia College- and Career-Readiness Standards for Social Studies (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/96a77334-8055-4d33-b36c-3c5ec2ff518c
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. West Virginia Social Studies standards provided by West Virginia Department of Education available at https://apps.sos.wv.gov/adlaw/csr/readfile.aspx?DocId=29936&Format=PDF.
+
+
+Wisconsin
+=========
+
+Wisconsin Standards for English Language Arts (Adopted)
+https://wisestandards.dpi.wi.gov/ims/case/v1p0/CFDocuments/1adaac54-1b08-4e9c-ac44-57a55707827d
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Wisconsin English Language Arts standards provided by Wisconsin Department of Public Instruction available at https://dpi.wi.gov/sites/default/files/imce/standards/New%20pdfs/ELAStandards2020.pdf.
+
+Wisconsin Standards for Mathematics (Adopted)
+https://wisestandards.dpi.wi.gov/ims/case/v1p0/CFDocuments/6bab37e8-30b5-4079-8cc5-4d0be1dce66e
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Wisconsin Mathematics standards provided by Wisconsin Department of Public Instruction available at https://dpi.wi.gov/sites/default/files/imce/standards/New%20pdfs/MathematicsStandards2021.pdf.
+
+Wisconsin Standards for Science (Adopted)
+https://wisestandards.dpi.wi.gov/ims/case/v1p0/CFDocuments/093f9f92-c3bf-4336-808a-6104d031ec74
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Wisconsin Science standards provided by Wisconsin Department of Public Instruction available at https://dpi.wi.gov/sites/default/files/imce/standards/New%20pdfs/ScienceStandards2017.pdf.
+
+Wisconsin Standards for Social Studies (Adopted)
+https://wisestandards.dpi.wi.gov/ims/case/v1p0/CFDocuments/3455e53c-c691-4ddc-8528-cb82b3f3c987
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Wisconsin Social Studies standards provided by Wisconsin Department of Public Instruction available at https://dpi.wi.gov/sites/default/files/imce/standards/New%20pdfs/2018_WI_Social_Studies_Standards.pdf.
+
+
+Wyoming
+=======
+
+Wyoming Language Arts Content Standards (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/c6491c0d-d7cb-11e8-824f-0242ac160002
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Wyoming English Language Arts standards provided by Wyoming Department of Education available at https://edu.wyoming.gov/downloads/standards/final-2012-ela-standards.pdf.
+
+Wyoming Math 2023 (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/c9e48120-12f2-4c8a-b54b-3d71ae40d8ac
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Wyoming Mathematics standards provided by Wyoming Department of Education available at https://edu.wyoming.gov/wp-content/uploads/2024/01/Math-Ch.-10-WYCPS.pdf.
+
+Wyoming Science (2023) (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/ad908d53-deb0-4ea0-a41a-10a1fcde637f
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Wyoming Science standards provided by Wyoming Department of Education available at https://edu.wyoming.gov/wp-content/uploads/2024/01/Science-Ch.-10-WYCPS.pdf.
+
+Wyoming Social Studies Content and Performance Standards (Adopted)
+https://satchelcommons.com/ims/case/v1p0/CFDocuments/d063664e-7d39-4f3a-92f0-017db744e41c
+Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Wyoming Social Studies standards provided by Wyoming Department of Education available at https://edu.wyoming.gov/wp-content/uploads/2018/12/Social-Studies-Standards-20142018-additions_FINAL.pdf.

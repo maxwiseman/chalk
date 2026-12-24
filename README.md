@@ -1,138 +1,39 @@
-# lesson-planner
+# Chalk
 
-This project was created with [Better-T-Stack](https://github.com/AmanVarshney01/create-better-t-stack), a modern TypeScript stack that combines Next.js, Self, and more.
+[Chalk](https://chalk.maxw.app) is a chat-based K–12 lesson planner. Select a class, attach a syllabus, choose standards by code or keyword, then describe a lesson or a week. Each day becomes a draft the teacher can edit, approve, copy, or print. The lesson library is scoped to the current class.
 
-## Features
+## Run locally
 
-- **TypeScript** - For type safety and improved developer experience
-- **Next.js** - Full-stack React framework
-- **TailwindCSS** - Utility-first CSS for rapid UI development
-- **Shared UI package** - shadcn/ui primitives live in `packages/ui`
-- **Drizzle** - TypeScript-first ORM
-- **PostgreSQL** - Database engine
-- **Authentication** - Better-Auth
-- **Biome** - Linting and formatting
-- **Turborepo** - Optimized monorepo build system
+Use Bun 1.3.11 or later and a recent Node.js LTS version. Run commands from the workspace root.
 
-## Getting Started
+1. Run `bun install`. The install hook generates Varlock types.
+2. Configure `apps/web/.env` with `DATABASE_URL` for a development Neon database, `BETTER_AUTH_URL=http://localhost:3001` and a unique `BETTER_AUTH_SECRET` of at least 32 random characters. See `apps/web/.env.schema`. Keep local env files out of source control.
+3. Run `bun run db:migrate` against the development database.
+4. Run `bun run dev:web` and open [localhost:3001](http://localhost:3001). Without Vercel credentials the local preview uses labeled, editable templates. Sample chats are local to the preview. To run the live services, link a Vercel project and run `bun run dev:vercel` with the auth and database values available to both services and the correct development origin. Live model calls, workflows and sandbox runs can incur charges.
 
-First, install the dependencies:
+### Checks
 
-```bash
-bun install
+```sh
+bun run check-types
+node --import tsx --test tests/planner.test.mjs
+bun run build:agent
+bun run build
 ```
 
-## Database Setup
+For a manual check, create a fourth-grade Georgia class, select mathematics and search for `4.NR.4.1`. Add a short unit outline, indicate the current unit, and request two connected lessons. Confirm that the teacher can review each day, approve one, reload and find it in the library. Switch to a Tennessee class and search for `4.NF.A.1`. Class memories should stay with the original class. Teacher memories should follow the account.
 
-This project uses PostgreSQL with Drizzle ORM.
+## How it works
 
-1. Make sure you have a PostgreSQL database set up.
-2. Update your `apps/web/.env` file with your PostgreSQL connection details.
+- The Next.js app lives in `apps/web`. Its workspace uses the Base UI version of shadcn/ui in `packages/ui`. The composer sends a structured classroom snapshot with each turn. The planning model defaults to GPT-6.2 Sol. Available models are allowlisted in `agent/lib/planning.ts`.
+- The Eve orchestrator uses `agent/tools/draft_lessons.ts` to give each daily writer the shared sequence, with up to five writers running concurrently. An independent reviewer checks prerequisites, pacing, examples, assessment and alignment across the set. Feedback returns to each affected writer in its original child session for one revision. The shared brief and review coordinate the writers. They do not need to message each other directly.
+- The same dynamic model selector runs on the parent and children. The tools include a network-isolated Vercel Sandbox for checking calculations and examples. Vercel AI Gateway handles model calls.
+- Better Auth signs teachers in. The web service issues short-lived Eve credentials bound to the authenticated user and class. Anonymous production visitors can set up a class and compose a prompt. Creating an account in the same tab carries that setup into the new workspace. Account creation is open. A database counter limits each account to 15 new teacher messages per five-minute window. This limits bursts and does not cap total spend.
+- Neon holds the versioned workspace, approved and draft lessons, visible chat snapshots and separate memory rows. Eve handles live session replay. The two memory providers use teacher and class scopes, respectively. The teacher can inspect, edit or delete memories. Deleting a memory leaves prior chats intact. Concurrent saves with stale versions are rejected.
+- Syllabus files are read in the browser. The extracted text is saved with the signed-in class and included in model requests. PDF, DOCX, TXT, CSV and Markdown files are supported up to 10 MB and 60,000 characters. PDFs require readable text, with a maximum of 100 pages. Keep personal student details out of class instructions, documents and chat.
+- The [standards importer and data notes](scripts/standards/README.md) cover sources, refresh steps, pending frameworks and usage terms for all 50 states and DC. The picker downloads just the active jurisdiction. See [source credits](apps/web/public/standards/credits.txt) before redistributing or using the standards commercially.
 
-3. Apply the schema to your database:
+## Deploy
 
-```bash
-bun run db:push
-```
+The root `vercel.ts` uses `withEve` to deploy two services in one Vercel project. Eve owns `/eve/v1/*` and Next.js serves the remaining routes. Deploy from the workspace root.
 
-Then, run the development server:
-
-```bash
-bun run dev
-```
-
-Open [http://localhost:3001](http://localhost:3001) in your browser to see the fullstack application.
-
-## UI Customization
-
-React web apps in this stack share shadcn/ui primitives through `packages/ui`.
-
-- Change design tokens and global styles in `packages/ui/src/styles/globals.css`
-- Update shared primitives in `packages/ui/src/components/*`
-- Adjust shadcn aliases or style config in `packages/ui/components.json` and `apps/web/components.json`
-
-### Add more shared components
-
-Run this from the project root to add more primitives to the shared UI package:
-
-```bash
-npx shadcn@latest add accordion dialog popover sheet table -c packages/ui
-```
-
-Import shared components like this:
-
-```tsx
-import { Button } from "@lesson-planner/ui/components/button";
-```
-
-### Add app-specific blocks
-
-If you want to add app-specific blocks instead of shared primitives, run the shadcn CLI from `apps/web`.
-
-## Environment Configuration
-
-Each app owns its environment schema in `.env.schema`. Varlock generates `src/env.ts` during installation. Run `bun run env:generate` after changing a schema. Commit schemas, and keep secrets in ignored env files or your deployment platform.
-
-Import the generated `ENV` accessor in application code. Shared database and auth packages receive configuration or initialized clients from the application. See [Varlock's monorepo guide](https://varlock.dev/guides/monorepos/).
-
-Bun's automatic env loading is disabled in `bunfig.toml`. The framework integration or server bootstrap loads Varlock. Node deployments must include Varlock and its dependencies alongside the app schema.
-
-Run standalone Node/Bun tools that use Varlock from the owning app directory so they load that app's schema and env files. `env:generate` only generates TypeScript files; it does not initialize environment values in a subsequent command.
-
-## Deployment
-
-### Vercel Services
-
-- Target: web + server
-- Config: `vercel.json`
-- Link the project first: bun run deploy:setup
-- Local Vercel dev: bun run dev:vercel
-- Sync preview env: bun run env:preview
-- Sync production env: bun run env:production
-- Dry-run check (no upload): bun run deploy:check
-- Preview deploy: bun run deploy
-- Production deploy: bun run deploy:prod
-  Vercel Services share project environment variables, but deploys do not upload local `.env` files automatically. Link the project with `vercel link`, then run the env sync command before your first deploy (otherwise the deployment starts with no env vars), or pass one-off envs with `vercel deploy -e KEY=value`.
-  Pass Vercel CLI flags to the env sync command directly, for example: `bun run env:production --scope your-team`.
-  Next.js builds on Vercel freeze the env into the bundle, encrypted with `_VARLOCK_ENV_KEY`. The env sync command sets a fresh key for that environment, so run it before deploying.
-
-For more details, see the guide on [Deploying to Vercel](https://www.better-t-stack.dev/docs/guides/vercel).
-
-## Git Hooks and Formatting
-
-- Run checks: `bun run check`
-
-## Project Structure
-
-```
-lesson-planner/
-├── apps/
-│   └── web/         # Fullstack application (Next.js)
-├── packages/
-│   ├── ui/          # Shared shadcn/ui components and styles
-│   ├── auth/        # Authentication configuration & logic
-│   └── db/          # Database schema & queries
-```
-
-## Available Scripts
-
-- `bun run dev`: Start all applications in development mode
-- `bun run build`: Build all applications
-- `bun run dev:web`: Start only the web application
-- `bun run check-types`: Check TypeScript types across all apps
-- `bun run db:push`: Push schema changes to database
-- `bun run db:generate`: Generate database client/types
-- `bun run db:migrate`: Run database migrations
-- `bun run db:studio`: Open database studio UI
-- `bun run check`: Run Biome formatting and linting
-- `bun run deploy:setup`: Link this repo to a Vercel project (first-time setup)
-- `bun run dev:vercel`: Run the Vercel Services dev environment locally
-- `bun run env:preview`: Sync local env files to the Vercel preview environment
-- `bun run env:production`: Sync local env files to the Vercel production environment
-- `bun run deploy`: Create a Vercel preview deployment
-- `bun run deploy:prod`: Deploy to Vercel production
-- `bun run deploy:check`: Dry-run a deploy to preview framework detection and included files without uploading
-
-## Better Auth Schema Generation
-
-After changing auth plugins or schema options, run `bun run auth:generate` from the project root. The script runs the Better Auth CLI through `varlock run` from the owning app directory, loading the auth instance from `src/services.ts`. Review the schema changes, then use your ORM's migration workflow to apply them.
+Configure `DATABASE_URL`, `BETTER_AUTH_SECRET` and `_VARLOCK_ENV_KEY` as sensitive production variables. Use separate secrets from local development. Set `BETTER_AUTH_URL` to the canonical HTTPS origin. Use the project's Vercel OIDC identity for AI Gateway and Sandbox. Apply migrations first, check the upload with `vercel deploy --prod --dry`, then use `vercel deploy --prod`. After deployment, verify that `GET /eve/v1/health` reports ready and an anonymous `POST /eve/v1/session` returns 401.

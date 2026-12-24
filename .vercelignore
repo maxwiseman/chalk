@@ -10,3 +10,15 @@
 local.db
 local.db-*
 .alchemy/
+
+.eve/
+.output/
+.turbo
+**/.turbo
+**/*.tsbuildinfo
+.codex
+.mcp.json
+.cursor
+.zed
+.vscode
+opencode.jsonc

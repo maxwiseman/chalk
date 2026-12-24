@@ -28,7 +28,7 @@
   "scripts": {
     "dev": "turbo run dev",
     "build": "turbo run build",
-    "check-types": "turbo run check-types",
+    "check-types": "tsc -p tsconfig.agent.json && turbo run check-types",
     "dev:web": "turbo run dev -F web --",
     "db:push": "turbo run db:push -F @lesson-planner/db --",
     "db:studio": "turbo run db:studio -F @lesson-planner/db --",
@@ -44,9 +44,13 @@
     "env:generate": "varlock codegen --path ./apps/web/ && varlock codegen --path ./packages/db/",
     "postinstall": "varlock codegen --path ./apps/web/ && varlock codegen --path ./packages/db/",
     "auth:generate": "cd apps/web && bun run auth:generate",
-    "check": "biome check --write ."
+    "check": "biome check --write .",
+    "build:agent": "eve build"
   },
   "dependencies": {
+    "@neondatabase/serverless": "^1.2.2",
+    "eve": "1.27.0",
+    "jose": "^6.3.1",
     "zod": "catalog:"
   },
   "devDependencies": {

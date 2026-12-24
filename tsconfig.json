@@ -1,0 +1,3 @@
+{
+  "extends": "@lesson-planner/config/tsconfig.base.json"
+}

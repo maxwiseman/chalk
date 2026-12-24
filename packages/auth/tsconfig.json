@@ -1,0 +1,6 @@
+{
+  "extends": "@lesson-planner/config/tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true
+  }
+}

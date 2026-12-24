@@ -1,14 +1,19 @@
 import {
 	defaultModel,
 	type Lesson,
+	type MaterialCounts,
 	type Model,
 } from "../../../../agent/lib/planning";
 
 export {
+	chooseFxModel,
 	type Lesson,
 	lessonSchema,
 	type Model,
+	materialCounts,
 	models,
+	openAIModels,
+	tokenPassModels,
 } from "../../../../agent/lib/planning";
 
 export const states: Record<string, string> = {
@@ -89,6 +94,8 @@ export type Syllabus = {
 };
 export type Classroom = { grade: string; state: string; standards: Standard[] };
 export type Plan = Lesson & {
+	counts?: MaterialCounts;
+	sequenceDay?: number;
 	id: string;
 	grade: string;
 	state: string;
@@ -105,6 +112,8 @@ export type Entry = {
 export type Chat = Classroom & {
 	id: string;
 	title: string;
+	model?: Model;
+	fxModel?: keyof typeof import("../../../../agent/lib/planning").tokenPassModels;
 	entries: Entry[];
 	transcript?: Entry[];
 	sessionId?: string;
@@ -133,6 +142,7 @@ export type Store = {
 	notes: Record<string, Note[]>;
 };
 export type Panel =
+	| "classroom"
 	| "standards"
 	| "syllabus"
 	| "library"

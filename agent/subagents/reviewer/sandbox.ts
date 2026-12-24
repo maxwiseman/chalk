@@ -1,1 +1,2 @@
-export { default, environment } from "../../sandbox";
+import { defineParentSandbox } from "eve/sandbox";
+export default defineParentSandbox();

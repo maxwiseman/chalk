@@ -1,0 +1,23 @@
+namespace chalk
+@derive(Copy) @repr(C)
+pub struct State {
+    pub nav: stage.Nav = stage.Nav {}
+    pub running: bool = false
+}
+@export("deck_size") pub fn deck_size() -> u64 { std.mem.size_of<State>() }
+@export("deck_init") pub fn deck_init(mut s: State) { s = State {} }
+@export("deck_frame") pub fn deck_frame(mut s: State, in: stage.Input, mut words: [f32], mut text: [u8], mut out: stage.Out) {
+    let g = stage.Gfx.new(in)
+    let slides = order()
+    s.nav.step(slides, mut g)
+    if !s.nav.covered() {
+        let slide = slides[s.nav.index(slides)]
+        let draw = slide.draw
+        g.background(fill: stage.rgb(0x0c1f26), fill_to: .Some(stage.rgb(0x173837)), angle: 0.5)
+        draw(mut s, mut g)
+        stage.show_ui(mut s, slide, true, mut g)
+    }
+    s.nav.arrive()
+    s.nav.curtain(mut g)
+    g.finish(mut words, mut text, mut out)
+}

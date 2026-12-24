@@ -1,0 +1,55 @@
+namespace chalk
+
+// This reference lab keeps its entire timeline in the script.
+// Add "pub running: bool = false" to State in deck.blood for this example.
+pub fn order() -> Vec<stage.Slide<State>> {
+    [
+        stage.Slide { key: "predict", title: "Which ball lands first?", draw: predict }
+        stage.Slide { key: "test", title: "One drop, two masses", draw: experiment }
+        stage.Slide { key: "explain", title: "Explain the result", draw: explain }
+    ]
+}
+
+priv fn predict(mut s: State, mut g: stage.Gfx) {
+    g.text(128.0, 104.0, "FREE FALL    /    01    PREDICT", size: 32.0, weight: 700.0, color: stage.rgb(0x9ce9cb))
+    g.text(124.0, 202.0, "Which ball lands first?", size: 106.0, weight: 700.0)
+    g.text(128.0, 374.0, "Same size. Same height. No air resistance.", size: 55.0)
+    g.circle(420.0, 678.0, 100.0, fill: stage.rgb(0xffb669))
+    g.circle(960.0, 678.0, 100.0, fill: stage.rgb(0x97dcff))
+    g.text(420.0, 840.0, "1 kg", size: 52.0, align: .Center)
+    g.text(960.0, 840.0, "5 kg", size: 52.0, align: .Center)
+    g.text(1280.0, 592.0, "Make a prediction.", size: 55.0, weight: 650.0)
+    g.text(1280.0, 680.0, "What is your reason?", size: 44.0)
+}
+
+priv fn experiment(mut s: State, mut g: stage.Gfx) {
+    if s.nav.fresh() { s.running = false }
+    if g.button("drop", stage.rect(120.0, 794.0, 470.0, 100.0), if s.running { "Reset" } else { "Drop both" }) {
+        s.running = !s.running
+    }
+    g.simulation("fall", if s.running { g.dt * 0.28 } else { 0.0 }, reset: !s.running)
+    let _ = g.body("floor", stage.v3(0.0, -0.25, 0.0), kind: .Fixed, size: stage.v3(10.0, 0.5, 6.0))
+    let a = g.body("light", stage.v3(-1.45, 5.0, 0.0), radius: 0.55, mass: 1.0, reset: !s.running)
+    let b = g.body("heavy", stage.v3(1.45, 5.0, 0.0), radius: 0.55, mass: 5.0, reset: !s.running)
+    let cam = stage.Camera { eye: stage.v3(0.0, 3.4, 12.5), at: stage.v3(0.0, 2.65, 0.0) }
+    g.scene_card(stage.rect(760.0, 80.0, 1080.0, 920.0), 36.0, cam, stage.World {}) { mut view =>
+        view.block(stage.v3(0.0, -0.25, 0.0), stage.v3(10.0, 0.5, 6.0), 0.1, stage.matte(stage.rgb(0x3c5767)))
+        view.ball(a.at, 0.55, stage.glossy(stage.rgb(0xff9938)))
+        view.ball(b.at, 0.55, stage.glossy(stage.rgb(0x4fafef)))
+    }
+    g.text(120.0, 112.0, "FREE FALL    /    02    TEST", size: 32.0, weight: 700.0, color: stage.rgb(0x9ce9cb))
+    g.text(116.0, 225.0, "One drop,", size: 94.0, weight: 750.0)
+    g.text(116.0, 330.0, "two masses", size: 94.0, weight: 750.0)
+    g.text(120.0, 530.0, "Orange    1 kg", size: 52.0, weight: 600.0, color: stage.rgb(0xffb669))
+    g.text(120.0, 610.0, "Blue         5 kg", size: 52.0, weight: 600.0, color: stage.rgb(0x97dcff))
+    g.text(120.0, 928.0, "Slow motion   × 0.28", size: 34.0)
+}
+
+priv fn explain(mut s: State, mut g: stage.Gfx) {
+    g.text(128.0, 128.0, "FREE FALL    /    03    EXPLAIN", size: 32.0, weight: 700.0, color: stage.rgb(0x9ce9cb))
+    g.text(128.0, 265.0, "Now try the Moon.", size: 100.0, weight: 750.0)
+    g.text(128.0, 456.0, "Gravity is weaker there. There is still no air resistance.", size: 52.0)
+    g.line(128.0, 609.0, 1770.0, 609.0, 2.0, stage.rgb(0x547778))
+    g.text(128.0, 700.0, "Would the landing order change? What about the time?", size: 58.0, weight: 600.0)
+    g.text(128.0, 830.0, "Use evidence from the drop to explain.", size: 46.0)
+}

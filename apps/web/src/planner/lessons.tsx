@@ -20,7 +20,14 @@ import {
 	ToggleGroupItem,
 } from "@lesson-planner/ui/components/toggle-group";
 import { cn } from "@lesson-planner/ui/lib/utils";
-import { Check, ChevronRight, NotebookPen, SearchX } from "lucide-react";
+import {
+	Check,
+	ChevronRight,
+	FileText,
+	NotebookPen,
+	Presentation,
+	SearchX,
+} from "lucide-react";
 import { useState } from "react";
 import { type Course, gradeName, lessonText, minutes, type Plan } from "./data";
 import { SearchField } from "./ui";
@@ -37,6 +44,27 @@ export function Status({ plan }: { plan: Plan }) {
 		<Badge variant="outline" className="text-muted-foreground">
 			{plan.sample ? "Example" : "Draft"}
 		</Badge>
+	);
+}
+
+function Contents({ plan }: { plan: Plan }) {
+	const counts = plan.counts;
+	if (!counts || (!counts.slides && !counts.questions)) return null;
+	return (
+		<span className="text-muted-foreground mt-1 flex flex-wrap items-center gap-3 text-xs">
+			{counts.slides > 0 && (
+				<span className="flex items-center gap-1">
+					<Presentation className="size-3.5" />
+					{counts.slides} {counts.slides === 1 ? "slide" : "slides"}
+				</span>
+			)}
+			{counts.questions > 0 && (
+				<span className="flex items-center gap-1">
+					<FileText className="size-3.5" />
+					{counts.questions} {counts.questions === 1 ? "question" : "questions"}
+				</span>
+			)}
+		</span>
 	);
 }
 
@@ -67,13 +95,13 @@ export function LessonSet({
 							render={<button type="button" onClick={() => open(plan)} />}
 						>
 							<span className="bg-brand-soft text-brand-strong grid size-10 shrink-0 place-items-center rounded-md">
-								{many ? (
+								{many || plan.sequenceDay ? (
 									<span className="text-center leading-none">
 										<span className="block text-[0.625rem] font-medium">
 											Day
 										</span>
 										<span className="font-heading mt-0.5 block text-base leading-none font-semibold">
-											{index + 1}
+											{plan.sequenceDay ?? index + 1}
 										</span>
 									</span>
 								) : (
@@ -87,6 +115,7 @@ export function LessonSet({
 								<ItemDescription className="line-clamp-1 text-[0.8125rem]">
 									{plan.objective}
 								</ItemDescription>
+								<Contents plan={plan} />
 							</ItemContent>
 							<ItemActions className="shrink-0 gap-2.5">
 								<span className="text-muted-foreground text-xs tabular-nums @max-lg/main:hidden">
@@ -186,7 +215,8 @@ export function Library({
 									<span className="text-muted-foreground mt-1.5 mb-5 line-clamp-2 text-sm">
 										{item.objective}
 									</span>
-									<span className="text-muted-foreground mt-auto flex w-full items-center justify-between gap-2 text-xs tabular-nums">
+									<Contents plan={item} />
+									<span className="text-muted-foreground mt-auto flex w-full items-center justify-between gap-2 pt-3 text-xs tabular-nums">
 										{gradeName(item.grade)} · {minutes(item)} min
 										<Status plan={item} />
 									</span>

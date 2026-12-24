@@ -19,10 +19,16 @@ import { Spinner } from "@lesson-planner/ui/components/spinner";
 import { ArrowLeft, Eye, EyeOff } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { authClient } from "@/lib/auth-client";
 
 export default function LoginPage() {
+	const [student, isStudent] = useState(false);
+	useEffect(
+		() =>
+			isStudent(new URLSearchParams(location.search).get("next") === "student"),
+		[],
+	);
 	const [signup, create] = useState(false);
 	const [error, showError] = useState("");
 	const [reveal, toggle] = useState(false);
@@ -49,11 +55,19 @@ export default function LoginPage() {
 				return;
 			}
 			try {
-				if (signup) sessionStorage.setItem("chalk.import", "yes");
+				if (signup && !student) sessionStorage.setItem("chalk.import", "yes");
 			} catch {
 				/* Sign-in works without client storage. */
 			}
-			location.replace("/");
+			const query = new URLSearchParams(location.search);
+			const destination = new URLSearchParams();
+			for (const key of ["class", "chat"]) {
+				const value = query.get(key);
+				if (value) destination.set(key, value);
+			}
+			location.replace(
+				student ? "/student" : destination.size ? "/?" + destination : "/",
+			);
 		} catch {
 			showError("Unable to connect. Please try again.");
 		} finally {
@@ -86,7 +100,9 @@ export default function LoginPage() {
 						{signup ? "Create your account" : "Sign in to Chalk"}
 					</h1>
 					<p className="text-muted-foreground mt-2 text-balance">
-						Keep your classes, lessons and preferences together.
+						{student
+							? "Join your classes, review lessons and ask Chalk for help."
+							: "Keep your classes, lessons and preferences together."}
 					</p>
 				</div>
 				<form

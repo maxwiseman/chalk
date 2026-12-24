@@ -15,15 +15,19 @@ import {
 } from "@lesson-planner/ui/components/sidebar";
 import { cn } from "@lesson-planner/ui/lib/utils";
 import {
+	CalendarDays,
 	FileText,
 	LibraryBig,
 	ListChecks,
 	Settings,
 	SquarePen,
+	Users,
 } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import { useSyncExternalStore } from "react";
 import type { Course, Mode, Panel } from "./data";
+import { chatPath } from "./navigation";
 
 const subscribe = () => () => {};
 function useShortcut() {
@@ -38,6 +42,7 @@ function useShortcut() {
 const item = "h-9 gap-2.5 px-2.5";
 
 export function AppSidebar({
+	requests,
 	course,
 	active,
 	library,
@@ -48,6 +53,7 @@ export function AppSidebar({
 	open,
 	select,
 }: {
+	requests: number;
 	course: Course;
 	/** The chat on screen, or nothing for a new chat. */
 	active?: string;
@@ -138,6 +144,31 @@ export function AppSidebar({
 									<span>Syllabus</span>
 								</SidebarMenuButton>
 							</SidebarMenuItem>
+							<SidebarMenuItem>
+								<SidebarMenuButton
+									className={item}
+									tooltip="Classroom"
+									onClick={() => open("classroom")}
+								>
+									<Users />
+									<span>Classroom</span>
+									{requests > 0 && (
+										<span className="bg-brand-soft text-brand-strong ml-auto rounded-md px-1.5 py-0.5 text-xs group-data-[collapsible=icon]:hidden">
+											Review · {requests}
+										</span>
+									)}
+								</SidebarMenuButton>
+							</SidebarMenuItem>
+							<SidebarMenuItem>
+								<SidebarMenuButton
+									className={item}
+									tooltip="Student calendar"
+									render={<Link href="/student" />}
+								>
+									<CalendarDays />
+									<span>Student calendar</span>
+								</SidebarMenuButton>
+							</SidebarMenuItem>
 						</SidebarMenu>
 					</SidebarGroupContent>
 				</SidebarGroup>
@@ -156,7 +187,19 @@ export function AppSidebar({
 										className="px-2.5 data-active:font-normal"
 										isActive={active === chat.id && !library}
 										title={chat.title}
-										onClick={() => select(chat.id)}
+										render={
+											account ? (
+												<Link
+													href={chatPath(course.id, chat.id)}
+													prefetch={false}
+													onNavigate={(event) => {
+														event.preventDefault();
+														select(chat.id);
+													}}
+												/>
+											) : undefined
+										}
+										onClick={account ? undefined : () => select(chat.id)}
 									>
 										<span>{chat.title}</span>
 									</SidebarMenuButton>

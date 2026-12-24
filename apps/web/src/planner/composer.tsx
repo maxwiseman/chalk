@@ -5,6 +5,10 @@ import {
 	DropdownMenuLabel,
 	DropdownMenuRadioGroup,
 	DropdownMenuRadioItem,
+	DropdownMenuSeparator,
+	DropdownMenuSub,
+	DropdownMenuSubContent,
+	DropdownMenuSubTrigger,
 	DropdownMenuTrigger,
 } from "@lesson-planner/ui/components/dropdown-menu";
 import {
@@ -25,12 +29,16 @@ import {
 } from "lucide-react";
 import type { RefObject } from "react";
 import {
+	type Chat,
+	chooseFxModel,
 	type Mode,
 	type Model,
 	models,
+	openAIModels,
 	type Panel,
 	type Standard,
 	type Syllabus,
+	tokenPassModels,
 } from "./data";
 import { Hint } from "./ui";
 
@@ -49,6 +57,8 @@ export function Composer({
 	mode,
 	model,
 	setModel,
+	fxModel,
+	setFxModel,
 	panel,
 	syllabus,
 	standards,
@@ -64,6 +74,8 @@ export function Composer({
 	home: boolean;
 	mode: Mode;
 	model: Model;
+	fxModel: Chat["fxModel"];
+	setFxModel: (value: Chat["fxModel"]) => void;
 	setModel: (model: Model) => void;
 	panel: (panel: Panel) => void;
 	syllabus?: Syllabus;
@@ -161,22 +173,62 @@ export function Composer({
 						<span className="truncate">{models[model]}</span>
 						<ChevronDown />
 					</DropdownMenuTrigger>
-					<DropdownMenuContent className="w-52" align="end" side="top">
-						<DropdownMenuGroup>
-							<DropdownMenuLabel>
-								{mode === "preview" ? "Model for live planning" : "Model"}
-							</DropdownMenuLabel>
-							<DropdownMenuRadioGroup
-								value={model}
-								onValueChange={(key) => setModel(key as Model)}
-							>
-								{Object.entries(models).map(([key, name]) => (
-									<DropdownMenuRadioItem key={key} value={key} closeOnClick>
-										{name}
+					<DropdownMenuContent className="w-60" align="end" side="top">
+						{(
+							[
+								[
+									mode === "preview" ? "OpenAI · Live planning" : "OpenAI",
+									openAIModels,
+								],
+								["Token Pass · Experimental", tokenPassModels],
+							] as const
+						).map(([group, options]) => (
+							<DropdownMenuGroup key={group}>
+								<DropdownMenuLabel>{group}</DropdownMenuLabel>
+								<DropdownMenuRadioGroup
+									value={model}
+									onValueChange={(key) => setModel(key as Model)}
+								>
+									{Object.entries(options).map(([key, name]) => (
+										<DropdownMenuRadioItem key={key} value={key} closeOnClick>
+											{name}
+										</DropdownMenuRadioItem>
+									))}
+								</DropdownMenuRadioGroup>
+							</DropdownMenuGroup>
+						))}
+						<DropdownMenuSeparator />
+						<DropdownMenuSub>
+							<DropdownMenuSubTrigger>
+								<span className="flex flex-col">
+									Stage · fx
+									<span className="text-muted-foreground text-xs">
+										{fxModel
+											? models[fxModel]
+											: "Auto · " + models[chooseFxModel(model, undefined)]}
+									</span>
+								</span>
+							</DropdownMenuSubTrigger>
+							<DropdownMenuSubContent className="w-56">
+								<DropdownMenuRadioGroup
+									value={fxModel ?? "auto"}
+									onValueChange={(key) =>
+										setFxModel(
+											key === "auto" ? undefined : (key as Chat["fxModel"]),
+										)
+									}
+								>
+									<DropdownMenuRadioItem value="auto" closeOnClick>
+										Auto
 									</DropdownMenuRadioItem>
-								))}
-							</DropdownMenuRadioGroup>
-						</DropdownMenuGroup>
+									{Object.entries(tokenPassModels).map(([key, name]) => (
+										<DropdownMenuRadioItem key={key} value={key} closeOnClick>
+											{name}
+										</DropdownMenuRadioItem>
+									))}
+								</DropdownMenuRadioGroup>
+							</DropdownMenuSubContent>
+						</DropdownMenuSub>
 					</DropdownMenuContent>
 				</DropdownMenu>
 				<Hint label={busy ? "Stop generating" : "Send message"}>

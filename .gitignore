@@ -60,3 +60,7 @@ temp
 # Eve build and local runtime
 .eve/
 .output/
+
+# Extracted by the Stage preview installer from the pinned .stage and .pack files
+/agent/sandbox/workspace/references/*/
+/agent/sandbox/workspace/tools/preview/player/

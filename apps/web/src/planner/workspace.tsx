@@ -33,6 +33,8 @@ import {
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { toast } from "sonner";
+import { request } from "@/classroom/client";
+import { Classroom } from "@/classroom/teacher";
 import { AppSidebar } from "./app-sidebar";
 import { Thread } from "./chat";
 import {
@@ -44,8 +46,9 @@ import {
 	type Plan,
 	states,
 } from "./data";
-import { LessonSheet } from "./lesson-sheet";
+import { LessonDialog } from "./lesson-dialog";
 import { Library } from "./lessons";
+import { chatPath } from "./navigation";
 import { ClassForm, Memory, Preferences } from "./settings";
 import { Standards } from "./standards";
 import { SyllabusForm } from "./syllabus";
@@ -67,12 +70,53 @@ function Planner(props: WorkspaceProps) {
 	const course =
 		store.courses.find((c) => c.id === store.current) ?? store.courses[0];
 	const chat = course.chats.find((c) => c.id === course.active) ?? course.draft;
+	// Each tab can hold a different chat, including after a reload.
+	useEffect(() => {
+		if (!props.account || !ready) return;
+		const path = chatPath(course.id, course.active);
+		if (location.pathname + location.search !== path)
+			window.history.replaceState(null, "", path);
+	}, [props.account, ready, course.id, course.active]);
 	// The open flags are separate so content stays put while a window closes.
 	const [panel, setPanel] = useState<Panel>(null);
 	const [panelOpen, setPanelOpen] = useState(false);
 	const [review, setReview] = useState<Plan | null>(null);
 	const [reviewOpen, setReviewOpen] = useState(false);
+	const [focus, setFocus] = useState<{
+		chat: string;
+		plan: Plan;
+		section: string;
+		slide?: number;
+	}>();
 	const [library, setLibrary] = useState(false);
+	const [updates, report] = useState<{
+		course: string;
+		needs: { title: string; date: string; requests: number }[];
+	}>();
+	const needs = updates?.course === course.id ? updates.needs : [];
+	useEffect(() => {
+		if (!props.account) return;
+		let active = true;
+		async function refresh() {
+			if (document.hidden) return;
+			try {
+				const needs = await request<
+					{ title: string; date: string; requests: number }[]
+				>({ action: "signals", course: course.id });
+				if (active) report({ course: course.id, needs });
+			} catch {
+				/* Opening Classroom also refreshes the full report. */
+			}
+		}
+		void refresh();
+		const timer = setInterval(refresh, 60000);
+		window.addEventListener("focus", refresh);
+		return () => {
+			active = false;
+			clearInterval(timer);
+			window.removeEventListener("focus", refresh);
+		};
+	}, [props.account, course.id]);
 	const { setOpenMobile: drawer, isMobile } = useSidebar();
 	const changeCourse = useCallback(
 		(fn: (c: Course) => Course) => {
@@ -184,7 +228,7 @@ function Planner(props: WorkspaceProps) {
 				plans: t.plans.map((p) => (p.id === plan.id ? plan : p)),
 			})),
 		}));
-		setReviewOpen(false);
+		setReview(plan);
 		toast.success(plan.approved ? "Lesson approved" : "Draft saved");
 	}
 	function openLesson(plan: Plan) {
@@ -194,6 +238,7 @@ function Planner(props: WorkspaceProps) {
 	return (
 		<>
 			<AppSidebar
+				requests={needs.length}
 				course={course}
 				active={chat.title ? chat.id : undefined}
 				library={library}
@@ -324,6 +369,7 @@ function Planner(props: WorkspaceProps) {
 						)}
 					>
 						<Thread
+							practice={needs}
 							key={course.id + chat.id}
 							course={course}
 							chat={chat}
@@ -335,6 +381,8 @@ function Planner(props: WorkspaceProps) {
 							update={update}
 							panel={open}
 							review={openLesson}
+							focus={focus?.chat === chat.id ? focus : undefined}
+							clearFocus={() => setFocus(undefined)}
 						/>
 					</div>
 					{library && (
@@ -361,6 +409,21 @@ function Planner(props: WorkspaceProps) {
 						panel === "standards" ? "sm:max-w-2xl" : "sm:max-w-lg",
 					)}
 				>
+					{panel === "classroom" && (
+						<Classroom
+							course={course}
+							online={!!props.account}
+							open={(p) => {
+								close();
+								openLesson(p);
+							}}
+							adapt={(prompt) => {
+								sessionStorage.setItem("chalk.pendingPrompt", prompt);
+								close();
+								start();
+							}}
+						/>
+					)}
 					{panel === "standards" && (
 						<Standards
 							state={course.state}
@@ -414,12 +477,25 @@ function Planner(props: WorkspaceProps) {
 					)}
 				</DialogContent>
 			</Dialog>
-			{review && (
-				<LessonSheet
+			{review && reviewOpen && (
+				<LessonDialog
+					key={review.id}
 					plan={review}
+					course={course}
+					online={!!props.account}
 					open={reviewOpen}
 					close={() => setReviewOpen(false)}
 					save={savePlan}
+					discuss={(section, slide) => {
+						const original = course.chats.find((c) =>
+							c.plans.some((p) => p.id === review.id),
+						);
+						if (!original) return;
+						setLibrary(false);
+						changeCourse((c) => ({ ...c, active: original.id }));
+						setFocus({ chat: original.id, plan: review, section, slide });
+						setReviewOpen(false);
+					}}
 				/>
 			)}
 		</>

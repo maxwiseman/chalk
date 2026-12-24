@@ -24,7 +24,7 @@ import { cn } from "@lesson-planner/ui/lib/utils";
 import { ClientError } from "eve/client";
 import { idle } from "eve/events";
 import { useEveAgent } from "eve/react";
-import { Brain, Calendar, NotebookPen, Paperclip } from "lucide-react";
+import { Brain, Calendar, NotebookPen, Paperclip, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { type ReactNode, useEffect, useRef, useState } from "react";
@@ -40,6 +40,7 @@ import {
 	lessonText,
 	type Mode,
 	type Model,
+	materialCounts,
 	type Panel,
 	type Plan,
 	type Profile,
@@ -49,6 +50,9 @@ import { LessonSet } from "./lessons";
 import { preview } from "./preview";
 
 type Props = {
+	focus?: { plan: Plan; section: string; slide?: number };
+	clearFocus: () => void;
+	practice: { title: string; date: string; requests: number }[];
 	course: Course;
 	chat: Chat;
 	mode: Mode;
@@ -58,14 +62,31 @@ type Props = {
 	review: (p: Plan) => void;
 	update: (fn: (chat: Chat) => Chat) => void;
 };
-const batch = z.object({ lessons: z.array(lessonSchema) });
+const batch = z.object({
+	lessons: z.array(
+		lessonSchema.extend({
+			sequenceDay: z.number().int().min(1).max(5).optional(),
+			slides: materialCounts.shape.slides.optional(),
+			questions: materialCounts.shape.questions.optional(),
+		}),
+	),
+});
+const materialUpdate = z.object({
+	lessonId: z.string(),
+	counts: materialCounts,
+});
 const stages: Record<string, string> = {
-	drafting: "Drafting lessons",
-	reviewing: "Checking the sequence",
+	preparing: "Opening the Stage workspace",
+	drafting: "Planning lessons, practice and slide activities",
+	coding: "Lesson drafts saved · fx is building the presentations",
+	checking: "Testing Stage presentations",
+	repairing: "Repairing the presentation",
+	saving: "Saving lesson materials",
+	reviewing: "Checking the lesson and materials together",
 	revising: "Revising drafts",
 };
 
-async function token(id: string) {
+export async function token(id: string) {
 	const res = await fetch("/api/planner/token", {
 		method: "POST",
 		headers: { "x-class-id": id },
@@ -131,6 +152,9 @@ function Prose({ children, plain }: { children: string; plain?: boolean }) {
 }
 
 export function Thread({
+	focus,
+	clearFocus,
+	practice,
 	course,
 	chat,
 	mode,
@@ -144,7 +168,13 @@ export function Thread({
 	const [error, setError] = useState("");
 	const input = useRef<HTMLTextAreaElement>(null);
 	const live = mode === "live" || mode === "local";
+	const selectedModel = chat.model ?? profile.model;
 	const [session] = useState(chat.sessionId);
+	useEffect(() => {
+		if (!focus) return;
+		const timer = setTimeout(() => input.current?.focus(), 100);
+		return () => clearTimeout(timer);
+	}, [focus]);
 	const agent = useEveAgent({
 		auth: mode === "live" ? { bearer: () => token(course.id) } : undefined,
 		initialSession:
@@ -236,33 +266,69 @@ export function Thread({
 	useEffect(() => {
 		if (!messages.length) return;
 		const found: Plan[] = [];
+		const changed = new Map<string, NonNullable<Plan["counts"]>>();
 		for (const message of messages)
 			for (const part of message.parts) {
+				if (
+					part.type === "tool" &&
+					part.name === "write_materials" &&
+					part.state === "completed"
+				) {
+					const result = materialUpdate.safeParse(part.output);
+					if (result.success) {
+						const { lessonId, counts } = result.data;
+						const last =
+							changed.get(lessonId) ??
+							chat.plans.find((p) => p.id === lessonId)?.counts;
+						if (!last || last.version < counts.version)
+							changed.set(lessonId, counts);
+					}
+					continue;
+				}
 				if (
 					part.type !== "tool" ||
 					part.name !== "draft_lessons" ||
 					part.state !== "completed"
 				)
 					continue;
-				if (chat.plans.some((p) => p.id === part.callId + "-0")) continue;
+				if (chat.plans.some((p) => p.id === part.callId + "-0" && p.counts))
+					continue;
 				const result = batch.safeParse(part.output);
 				if (result.success)
-					for (const [i, lesson] of result.data.lessons.entries()) {
+					for (const [
+						i,
+						{ slides, questions, ...lesson },
+					] of result.data.lessons.entries()) {
+						const id = part.callId + "-" + i;
+						if (
+							slides !== undefined &&
+							questions !== undefined &&
+							!changed.has(id)
+						)
+							changed.set(id, { slides, questions, version: 1 });
+						if (chat.plans.some((p) => p.id === id)) continue;
 						found.push({
 							...lesson,
-							id: part.callId + "-" + i,
+							id,
 							grade: chat.grade,
 							state: chat.state,
 							approved: false,
 						});
 					}
 			}
-		if (found.length)
+		if (found.length || changed.size)
 			update((c) => {
 				const added = found.filter(
 					(p) => !c.plans.some((old) => old.id === p.id),
 				);
-				return added.length ? { ...c, plans: [...c.plans, ...added] } : c;
+				let updated = added.length > 0;
+				const plans = [...c.plans, ...added].map((p) => {
+					const counts = changed.get(p.id);
+					if (!counts || counts.version <= (p.counts?.version ?? 0)) return p;
+					updated = true;
+					return { ...p, counts };
+				});
+				return updated ? { ...c, plans } : c;
 			});
 	}, [messages, chat.grade, chat.state, chat.plans, update]);
 	useEffect(() => {
@@ -297,6 +363,7 @@ export function Thread({
 			return;
 		}
 		const id = crypto.randomUUID();
+		if (focus) clearFocus();
 		setError("");
 		setText("");
 		const title =
@@ -318,16 +385,62 @@ export function Thread({
 			}));
 			return;
 		}
+		// Eve pins sessions and their writable sandboxes to their starting
+		// deployment. Resume an older lesson-only conversation on the current
+		// agent at its next message, after its visible history has been saved.
+		let history = chat.entries;
+		if (
+			mode === "live" &&
+			chat.sessionId &&
+			chat.transcript?.length &&
+			messages.some((m) =>
+				m.parts.some((part) => {
+					if (
+						part.type !== "tool" ||
+						part.name !== "draft_lessons" ||
+						part.state !== "completed"
+					)
+						return false;
+					const output = batch.safeParse(part.output);
+					return (
+						output.success &&
+						output.data.lessons.some(
+							(lesson) =>
+								lesson.slides === undefined && lesson.questions === undefined,
+						)
+					);
+				}),
+			)
+		) {
+			history = [...chat.entries, ...chat.transcript];
+			continueChat();
+		}
 		update((c) => ({ ...c, title }));
 		try {
 			await agent.send(message, {
-				headers: { "x-chalk-model": profile.model },
+				headers: {
+					"x-chalk-model": selectedModel,
+					...(chat.fxModel ? { "x-chalk-fx-model": chat.fxModel } : {}),
+				},
 				clientContext: {
+					focusedLesson: focus
+						? {
+								lessonId: focus.plan.id,
+								section: focus.section,
+								slide: focus.slide ?? null,
+								text: lessonText(focus.plan),
+							}
+						: null,
 					class: course.name,
 					grade: gradeName(course.grade),
 					state: states[course.state],
 					durationMinutes: course.duration,
 					teacherPreferences: profile.notes,
+					practiceRequests: practice.map(({ title, date, requests }) => ({
+						title,
+						date,
+						requests,
+					})),
 					classInstructions: course.instructions,
 					standards: chat.standards.map((s) => ({
 						code: s.code === "Uncoded" ? null : s.code,
@@ -341,8 +454,11 @@ export function Thread({
 								currentPosition: course.syllabus.position,
 							}
 						: null,
-					currentDrafts: chat.plans.slice(-5).map((plan) => lessonText(plan)),
-					precedingExamples: chat.entries.slice(-4).map((entry) => entry.text),
+					today: new Date().toLocaleDateString("en-CA"),
+					currentDrafts: chat.plans
+						.slice(-5)
+						.map((plan) => ({ lessonId: plan.id, text: lessonText(plan) })),
+					precedingExamples: history.slice(-4).map((entry) => entry.text),
 				},
 			});
 		} catch (err) {
@@ -432,10 +548,10 @@ export function Thread({
 								)}
 								{savedEntries.map((entry) => (
 									<Turn key={entry.id} id={entry.id} role={entry.role}>
+										<LessonSet plans={lessons(entry.plans)} open={review} />
 										{entry.text && (
 											<Prose plain={entry.role === "user"}>{entry.text}</Prose>
 										)}
-										<LessonSet plans={lessons(entry.plans)} open={review} />
 									</Turn>
 								))}
 								{messages.map((message) => (
@@ -455,6 +571,25 @@ export function Thread({
 													</Prose>
 												);
 											if (part.type !== "tool") return null;
+											if (
+												part.name === "write_materials" &&
+												part.state === "completed"
+											) {
+												const result = part.output as { lessonId?: string };
+												const plan = chat.plans.find(
+													(p) => p.id === result?.lessonId,
+												);
+												if (plan)
+													return (
+														<Button
+															key={part.callId}
+															variant="outline"
+															onClick={() => review(plan)}
+														>
+															Review lesson
+														</Button>
+													);
+											}
 											if (part.name === "draft_lessons") {
 												if (part.state === "failed")
 													return (
@@ -509,6 +644,12 @@ export function Thread({
 										</MarkerContent>
 									</Marker>
 								)}
+								{busy && drafting?.type === "tool" && (
+									<p className="text-muted-foreground ml-7 text-xs leading-relaxed">
+										This can take a few minutes. You can switch chats and come
+										back.
+									</p>
+								)}
 							</MessageScrollerContent>
 						</MessageScrollerViewport>
 						<MessageScrollerButton className="rounded-full shadow-sm" />
@@ -542,6 +683,36 @@ export function Thread({
 						</p>
 					)
 				)}
+				{focus && (
+					<div className="bg-card mb-2 flex min-w-0 items-center gap-2 rounded-lg border py-1 pr-1 pl-3 text-sm">
+						<NotebookPen className="text-brand-strong size-4 shrink-0" />
+						<Button
+							variant="link"
+							className="text-foreground min-w-0 flex-1 justify-start p-0 text-left"
+							size="sm"
+							onClick={() => review(focus.plan)}
+						>
+							<span className="truncate">
+								{focus.plan.title}
+								{focus.section === "stage"
+									? focus.slide
+										? " · Slide " + focus.slide
+										: " · Stage"
+									: focus.section === "worksheet"
+										? " · Worksheet"
+										: ""}
+							</span>
+						</Button>
+						<Button
+							size="icon-xs"
+							variant="ghost"
+							aria-label="Remove lesson context"
+							onClick={clearFocus}
+						>
+							<X />
+						</Button>
+					</div>
+				)}
 				<Composer
 					ref={input}
 					text={text}
@@ -552,8 +723,13 @@ export function Thread({
 					blocked={agent.status === "resuming"}
 					home={blank}
 					mode={mode}
-					model={profile.model}
-					setModel={model}
+					model={selectedModel}
+					fxModel={chat.fxModel}
+					setFxModel={(fxModel) => update((c) => ({ ...c, fxModel }))}
+					setModel={(next) => {
+						if (chat.model) update((c) => ({ ...c, model: next }));
+						else model(next);
+					}}
 					panel={panel}
 					syllabus={course.syllabus}
 					standards={chat.standards}
@@ -584,6 +760,16 @@ export function Thread({
 							{label}
 						</Button>
 					))}
+					{(mode === "guest" || mode === "preview") && (
+						<div className="mt-2 w-full text-center text-sm">
+							<Link
+								className="text-muted-foreground hover:text-foreground underline underline-offset-4"
+								href="/example"
+							>
+								Explore a lesson with slides and practice
+							</Link>
+						</div>
+					)}
 				</div>
 			)}
 		</div>

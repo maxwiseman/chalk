@@ -80,19 +80,22 @@
 		--brand-soft: white;
 		--brand-strong: black;
 	}
-	html:has([data-lesson-sheet]),
-	body:has([data-lesson-sheet]) {
+	html:has([data-lesson-dialog]),
+	body:has([data-lesson-dialog]) {
 		position: static !important;
 		height: auto !important;
 		overflow: visible !important;
 	}
-	body:has([data-lesson-sheet]) > :not(:has([data-lesson-sheet])),
+	body:has([data-lesson-dialog]) > :not(:has([data-lesson-dialog])),
+	body:has([data-lesson-dialog]) [data-slot="dialog-overlay"],
 	[data-slot="sheet-overlay"] {
 		display: none !important;
 	}
-	[data-lesson-sheet],
-	[data-lesson-sheet] form,
-	[data-lesson-sheet] [data-lesson-body] {
+	[data-lesson-dialog],
+	[data-lesson-dialog] [data-slot="tabs"],
+	[data-lesson-dialog] [data-slot="tabs-content"]:not([hidden]),
+	[data-lesson-dialog] form,
+	[data-lesson-dialog] [data-lesson-body] {
 		position: static !important;
 		display: block !important;
 		width: auto !important;
@@ -102,14 +105,17 @@
 		border: 0 !important;
 		box-shadow: none !important;
 		transform: none !important;
-		translate: none !important;
+		--tw-translate-x: 0px !important;
+		--tw-translate-y: 0px !important;
+		translate: 0 0 !important;
+		animation: none !important;
 		transition: none !important;
 		padding: 0 !important;
 	}
-	[data-lesson-sheet] :is(h2, h3) {
+	[data-lesson-dialog] :is(h2, h3) {
 		break-after: avoid;
 	}
-	[data-lesson-sheet] li {
+	[data-lesson-dialog] li {
 		break-inside: avoid;
 	}
 }

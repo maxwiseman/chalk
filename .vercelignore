@@ -22,3 +22,6 @@ local.db-*
 .zed
 .vscode
 opencode.jsonc
+agent/sandbox/workspace/references/*/
+agent/sandbox/workspace/tools/preview/player/
+agent/sandbox/workspace/tools/preview/node_modules/

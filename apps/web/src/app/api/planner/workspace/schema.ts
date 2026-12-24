@@ -3,9 +3,11 @@ import { z } from "zod";
 import {
 	grades,
 	lessonSchema,
+	materialCounts,
 	models,
 	type Store,
 	states,
+	tokenPassModels,
 } from "@/planner/data";
 
 const id = z.string().min(1).max(512);
@@ -27,6 +29,8 @@ const syllabus = z.object({
 	position: z.string().max(500),
 });
 const plan = lessonSchema.extend({
+	counts: materialCounts.optional(),
+	sequenceDay: z.number().int().min(1).max(5).optional(),
 	id,
 	state,
 	grade,
@@ -43,7 +47,11 @@ const transcript = z.array(
 	}),
 );
 const chat = z.object({
+	fxModel: z
+		.enum(Object.keys(tokenPassModels) as (keyof typeof tokenPassModels)[])
+		.optional(),
 	id,
+	model: z.enum(Object.keys(models) as (keyof typeof models)[]).optional(),
 	state,
 	grade,
 	title: z.string(),

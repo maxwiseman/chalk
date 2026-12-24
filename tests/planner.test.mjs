@@ -1,15 +1,21 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
+import "./workflow-clock.mjs";
 import { gunzipSync } from "node:zlib";
 import { singlePeriod } from "../agent/lib/period.ts";
 import {
+	chooseFxModel,
 	chooseModel,
 	defaultModel,
 	lessonSchema,
 } from "../agent/lib/planning.ts";
 import draft from "../agent/tools/draft_lessons.ts";
 import { minutes, states } from "../apps/web/src/planner/data.ts";
+import {
+	chatPath,
+	sameWorkspaceContent,
+} from "../apps/web/src/planner/navigation.ts";
 import {
 	initialStore,
 	newCourse,
@@ -18,8 +24,29 @@ import {
 
 test("a model request must match an allowlisted gateway ID", () => {
 	assert.equal(chooseModel("openai/gpt-5.4-mini"), "openai/gpt-5.4-mini");
+	assert.equal(chooseModel("zai/glm-5.3"), "zai/glm-5.3");
+	assert.equal(chooseModel("zai/glm-5.3-flash"), "zai/glm-5.3-flash");
+	assert.equal(
+		chooseModel("deepseek/deepseek-v4.1-flash-1214"),
+		"deepseek/deepseek-v4.1-flash-1214",
+	);
 	for (const value of [null, "", "unlisted", "constructor", "toString"]) {
 		assert.equal(chooseModel(value), defaultModel);
+	}
+});
+
+test("fx accepts a separate Token Pass model and routes text-only planning to vision", () => {
+	const flash = "zai/glm-5.3-flash";
+	const kimi = "moonshotai/kimi-k3.1-pro";
+	assert.equal(chooseModel(kimi), kimi);
+	assert.equal(chooseFxModel(flash, kimi), kimi);
+	assert.equal(chooseFxModel(kimi, undefined), kimi);
+	const deep = "deepseek/deepseek-v4.1-flash-1214";
+	assert.equal(chooseFxModel("zai/glm-5.3", undefined), flash);
+	assert.equal(chooseFxModel(deep, flash), flash);
+	assert.equal(chooseFxModel(flash, deep), deep);
+	for (const id of [undefined, "toString", "unlisted", defaultModel]) {
+		assert.equal(chooseFxModel(flash, id), flash);
 	}
 });
 
@@ -179,4 +206,53 @@ test("one period with three steps produces one lesson, with pacing corrections r
 	assert.equal(minutes(out.value.lessons[0]), 15);
 	assert.match(requests[1], /15 minutes/);
 	assert.match(requests[1], /3 timed steps/);
+});
+
+test("viewing another class or chat is tab local, while edits and new lessons still save", () => {
+	const saved = initialStore("Teacher", true);
+	const original = saved.courses[0];
+	const routed = {
+		...saved,
+		current: "cls-another",
+		courses: [
+			{ ...original, active: "different-chat" },
+			...saved.courses.slice(1),
+		],
+	};
+	assert(sameWorkspaceContent(saved, routed));
+	assert(!sameWorkspaceContent(undefined, saved));
+	for (const updates of [
+		{ name: "New title" },
+		{ grade: "2" },
+		{ syllabus: { name: "New course" } },
+		{ chats: [...original.chats] },
+		{ draft: { ...original.draft, id: "new" } },
+	]) {
+		const changed = {
+			...routed,
+			courses: [
+				{ ...routed.courses[0], ...updates },
+				...routed.courses.slice(1),
+			],
+		};
+		assert(!sameWorkspaceContent(saved, changed));
+		assert(!sameWorkspaceContent(changed, saved));
+	}
+	assert(
+		!sameWorkspaceContent(saved, {
+			...routed,
+			profile: { ...routed.profile, name: "Updated" },
+		}),
+	);
+	assert(
+		!sameWorkspaceContent(saved, {
+			...routed,
+			courses: [...routed.courses, newCourse("cls-new", "New", "3", "tn")],
+		}),
+	);
+	assert.equal(
+		chatPath("cls-main", "lesson&two#3"),
+		"/?class=cls-main&chat=lesson%26two%233",
+	);
+	assert.equal(chatPath("cls-main"), "/?class=cls-main");
 });

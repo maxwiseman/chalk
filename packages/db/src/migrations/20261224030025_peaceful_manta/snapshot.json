@@ -1,0 +1,831 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "2c08cb30-c105-476b-a65b-fa86a2ccc6d7",
+  "prevIds": [
+    "3d0fb44c-cbd5-4131-bc6b-6b6d492499ac"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "chalk_checkin"
+      ],
+      "writes": [
+        "s|tbl|public.chalk_checkin",
+        "n|tbl|public.chalk_checkin",
+        "e|tbl|public.chalk_checkin",
+        "n|rel|public.chalk_checkin",
+        "n|type|public.chalk_checkin",
+        "n|rel|public.chalk_checkin_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "chalk_class"
+      ],
+      "writes": [
+        "s|tbl|public.chalk_class",
+        "n|tbl|public.chalk_class",
+        "e|tbl|public.chalk_class",
+        "n|rel|public.chalk_class",
+        "n|type|public.chalk_class",
+        "n|rel|public.chalk_class_pkey",
+        "n|rel|public.chalk_class_owner_course_unique",
+        "n|rel|public.chalk_class_code_key"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "chalk_enrollment"
+      ],
+      "writes": [
+        "s|tbl|public.chalk_enrollment",
+        "n|tbl|public.chalk_enrollment",
+        "e|tbl|public.chalk_enrollment",
+        "n|rel|public.chalk_enrollment",
+        "n|type|public.chalk_enrollment",
+        "n|rel|public.chalk_enrollment_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "chalk_resource"
+      ],
+      "writes": [
+        "s|tbl|public.chalk_resource",
+        "n|tbl|public.chalk_resource",
+        "e|tbl|public.chalk_resource",
+        "n|rel|public.chalk_resource",
+        "n|type|public.chalk_resource",
+        "n|rel|public.chalk_resource_pkey",
+        "n|rel|public.chalk_resource_room_lesson_unique"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "chalk_enrollment",
+        "chalk_by_student"
+      ],
+      "writes": [
+        "s|idx|public.chalk_by_student",
+        "n|idx|public.chalk_by_student",
+        "e|idx|public.chalk_by_student",
+        "n|rel|public.chalk_by_student"
+      ],
+      "reads": [
+        "n|tbl|public.chalk_enrollment",
+        "n|sch|public",
+        "n|col|public.chalk_enrollment.student"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "chalk_checkin"
+      ],
+      "writes": [
+        "s|fk|public.chalk_checkin.chalk_checkin_resource_chalk_resource_id_fkey",
+        "n|fk|public.chalk_checkin.chalk_checkin_resource_chalk_resource_id_fkey",
+        "e|fk|public.chalk_checkin.chalk_checkin_resource_chalk_resource_id_fkey",
+        "n|con|public.chalk_checkin.chalk_checkin_resource_chalk_resource_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.chalk_checkin",
+        "n|sch|public",
+        "n|tbl|public.chalk_resource",
+        "n|sch|public",
+        "n|col|public.chalk_checkin.resource",
+        "n|col|public.chalk_resource.id",
+        "e|uniqueness|public.chalk_resource.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "chalk_checkin"
+      ],
+      "writes": [
+        "s|fk|public.chalk_checkin.chalk_checkin_student_user_id_fkey",
+        "n|fk|public.chalk_checkin.chalk_checkin_student_user_id_fkey",
+        "e|fk|public.chalk_checkin.chalk_checkin_student_user_id_fkey",
+        "n|con|public.chalk_checkin.chalk_checkin_student_user_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.chalk_checkin",
+        "n|sch|public",
+        "n|tbl|public.user",
+        "n|sch|public",
+        "n|col|public.chalk_checkin.student",
+        "n|col|public.user.id",
+        "e|uniqueness|public.user.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "chalk_class"
+      ],
+      "writes": [
+        "s|fk|public.chalk_class.chalk_class_owner_user_id_fkey",
+        "n|fk|public.chalk_class.chalk_class_owner_user_id_fkey",
+        "e|fk|public.chalk_class.chalk_class_owner_user_id_fkey",
+        "n|con|public.chalk_class.chalk_class_owner_user_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.chalk_class",
+        "n|sch|public",
+        "n|tbl|public.user",
+        "n|sch|public",
+        "n|col|public.chalk_class.owner",
+        "n|col|public.user.id",
+        "e|uniqueness|public.user.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "chalk_enrollment"
+      ],
+      "writes": [
+        "s|fk|public.chalk_enrollment.chalk_enrollment_room_chalk_class_id_fkey",
+        "n|fk|public.chalk_enrollment.chalk_enrollment_room_chalk_class_id_fkey",
+        "e|fk|public.chalk_enrollment.chalk_enrollment_room_chalk_class_id_fkey",
+        "n|con|public.chalk_enrollment.chalk_enrollment_room_chalk_class_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.chalk_enrollment",
+        "n|sch|public",
+        "n|tbl|public.chalk_class",
+        "n|sch|public",
+        "n|col|public.chalk_enrollment.room",
+        "n|col|public.chalk_class.id",
+        "e|uniqueness|public.chalk_class.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "chalk_enrollment"
+      ],
+      "writes": [
+        "s|fk|public.chalk_enrollment.chalk_enrollment_student_user_id_fkey",
+        "n|fk|public.chalk_enrollment.chalk_enrollment_student_user_id_fkey",
+        "e|fk|public.chalk_enrollment.chalk_enrollment_student_user_id_fkey",
+        "n|con|public.chalk_enrollment.chalk_enrollment_student_user_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.chalk_enrollment",
+        "n|sch|public",
+        "n|tbl|public.user",
+        "n|sch|public",
+        "n|col|public.chalk_enrollment.student",
+        "n|col|public.user.id",
+        "e|uniqueness|public.user.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "chalk_resource"
+      ],
+      "writes": [
+        "s|fk|public.chalk_resource.chalk_resource_room_chalk_class_id_fkey",
+        "n|fk|public.chalk_resource.chalk_resource_room_chalk_class_id_fkey",
+        "e|fk|public.chalk_resource.chalk_resource_room_chalk_class_id_fkey",
+        "n|con|public.chalk_resource.chalk_resource_room_chalk_class_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.chalk_resource",
+        "n|sch|public",
+        "n|tbl|public.chalk_class",
+        "n|sch|public",
+        "n|col|public.chalk_resource.room",
+        "n|col|public.chalk_class.id",
+        "e|uniqueness|public.chalk_class.id"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "chalk_checkin",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "chalk_class",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "chalk_enrollment",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "chalk_resource",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "chalk_checkin",
+        "name": "resource",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "chalk_checkin",
+        "name": "student",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "chalk_checkin",
+        "name": "response",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "chalk_class",
+        "name": "id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "chalk_class",
+        "name": "owner",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "chalk_class",
+        "name": "course",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "chalk_class",
+        "name": "code",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "chalk_class",
+        "name": "name",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "chalk_class",
+        "name": "grade",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "chalk_enrollment",
+        "name": "room",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "chalk_enrollment",
+        "name": "student",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "chalk_resource",
+        "name": "id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "chalk_resource",
+        "name": "room",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "chalk_resource",
+        "name": "lesson",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "chalk_resource",
+        "name": "draft",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'{}'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "chalk_resource",
+        "name": "version",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "1",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "chalk_resource",
+        "name": "published",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "chalk_resource",
+        "name": "wasm",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "chalk_resource",
+        "name": "live_wasm",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "chalk_enrollment",
+        "name": "chalk_by_student",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "student",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "chalk_checkin",
+        "name": "chalk_checkin_resource_chalk_resource_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "resource"
+        ],
+        "schemaTo": "public",
+        "tableTo": "chalk_resource",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "chalk_checkin",
+        "name": "chalk_checkin_student_user_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "student"
+        ],
+        "schemaTo": "public",
+        "tableTo": "user",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "chalk_class",
+        "name": "chalk_class_owner_user_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "owner"
+        ],
+        "schemaTo": "public",
+        "tableTo": "user",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "chalk_enrollment",
+        "name": "chalk_enrollment_room_chalk_class_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "room"
+        ],
+        "schemaTo": "public",
+        "tableTo": "chalk_class",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "chalk_enrollment",
+        "name": "chalk_enrollment_student_user_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "student"
+        ],
+        "schemaTo": "public",
+        "tableTo": "user",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "chalk_resource",
+        "name": "chalk_resource_room_chalk_class_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "room"
+        ],
+        "schemaTo": "public",
+        "tableTo": "chalk_class",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "chalk_checkin",
+        "name": "chalk_checkin_pkey",
+        "columns": [
+          "resource",
+          "student"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "chalk_enrollment",
+        "name": "chalk_enrollment_pkey",
+        "columns": [
+          "room",
+          "student"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "chalk_class",
+        "name": "chalk_class_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "chalk_resource",
+        "name": "chalk_resource_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "chalk_class",
+        "name": "chalk_class_owner_course_unique",
+        "nameExplicit": false,
+        "columns": [
+          "owner",
+          "course"
+        ],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "chalk_resource",
+        "name": "chalk_resource_room_lesson_unique",
+        "nameExplicit": false,
+        "columns": [
+          "room",
+          "lesson"
+        ],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "chalk_class",
+        "name": "chalk_class_code_key",
+        "nameExplicit": false,
+        "columns": [
+          "code"
+        ],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
+      }
+    }
+  ]
+}

@@ -3,11 +3,12 @@ import { defaultEveAuth, eveChannel } from "eve/channels/eve";
 import { jwtVerify } from "jose";
 import { classKey, plannerDb } from "../../packages/db/src/planner";
 import { singlePeriod } from "../lib/period";
-import { chooseModel } from "../lib/planning";
+import { chooseFxModel, chooseModel } from "../lib/planning";
 
 const local = localDev();
 const teacher: AuthFn<Request> = async (request) => {
 	const model = chooseModel(request.headers.get("x-chalk-model"));
+	const fxModel = chooseFxModel(model, request.headers.get("x-chalk-fx-model"));
 	const token = request.headers
 		.get("authorization")
 		?.match(/^Bearer (.+)$/i)?.[1];
@@ -17,7 +18,7 @@ const teacher: AuthFn<Request> = async (request) => {
 		return (
 			dev && {
 				...dev,
-				attributes: { ...dev.attributes, model } as Record<
+				attributes: { ...dev.attributes, model, fxModel } as Record<
 					string,
 					string | readonly string[]
 				>,
@@ -38,11 +39,16 @@ const teacher: AuthFn<Request> = async (request) => {
 		);
 		const classId = classKey.safeParse(payload.classId);
 		if (!payload.sub || !classId.success) return null;
+		if (
+			!process.env.DATABASE_URL ||
+			(await plannerDb(process.env.DATABASE_URL, payload.sub).learnerOnly())
+		)
+			return null;
 		return {
 			authenticator: "chalk",
 			principalId: JSON.stringify([payload.sub, classId.data]),
 			principalType: "user",
-			attributes: { model, owner: payload.sub, classId: classId.data },
+			attributes: { model, fxModel, owner: payload.sub, classId: classId.data },
 		};
 	} catch {
 		return null;

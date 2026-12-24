@@ -10,6 +10,10 @@
     "includes": [
       "**",
       "!**/.next",
+      "!apps/web/public/stage",
+      "!agent/sandbox/workspace/tools/deck.mjs",
+      "!agent/sandbox/workspace/tools/latex",
+      "!agent/skills/**/SKILL.md",
       "!**/.eve",
       "!**/.output",
       "!**/dist",

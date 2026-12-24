@@ -10,6 +10,12 @@ export type Note = z.infer<typeof noteSchema>;
 export function plannerDb(url: string, owner: string) {
 	const sql = neon(url);
 	return {
+		// Accounts already managing a classroom keep their teacher workspace.
+		async learnerOnly() {
+			const [row] =
+				await sql`SELECT EXISTS (SELECT FROM chalk_enrollment WHERE student=${owner}) AND NOT EXISTS (SELECT FROM chalk_class WHERE owner=${owner}) AS learner`;
+			return row?.learner === true;
+		},
 		async allowMessage() {
 			// Count accepted teacher messages, never reconnects, child agents or controls.
 			// One atomic UPSERT keeps concurrent requests on different instances in sync.

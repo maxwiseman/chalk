@@ -5,6 +5,7 @@ import {
 	lessonSchema,
 	materialCounts,
 	models,
+	previousGlm,
 	type Store,
 	states,
 	tokenPassModels,
@@ -46,12 +47,16 @@ const transcript = z.array(
 		plans: z.array(id).optional(),
 	}),
 );
+const savedModel = z
+	.enum(Object.keys(models) as (keyof typeof models)[])
+	.or(z.literal(previousGlm));
 const chat = z.object({
 	fxModel: z
 		.enum(Object.keys(tokenPassModels) as (keyof typeof tokenPassModels)[])
+		.or(z.literal(previousGlm))
 		.optional(),
 	id,
-	model: z.enum(Object.keys(models) as (keyof typeof models)[]).optional(),
+	model: savedModel.optional(),
 	state,
 	grade,
 	title: z.string(),
@@ -81,7 +86,7 @@ const workspace: z.ZodType<Store> = z
 		profile: z.object({
 			name: z.string(),
 			notes: z.string(),
-			model: z.enum(Object.keys(models) as (keyof typeof models)[]),
+			model: savedModel,
 		}),
 		notes: z.record(z.string(), z.array(noteSchema)),
 	})

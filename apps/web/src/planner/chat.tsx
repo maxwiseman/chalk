@@ -34,6 +34,7 @@ import { Composer } from "./composer";
 import {
 	type Chat,
 	type Course,
+	chooseModel,
 	type Entry,
 	gradeName,
 	lessonSchema,
@@ -45,6 +46,7 @@ import {
 	type Plan,
 	type Profile,
 	states,
+	tokenPassSelection,
 } from "./data";
 import { LessonSet } from "./lessons";
 import { preview } from "./preview";
@@ -168,7 +170,8 @@ export function Thread({
 	const [error, setError] = useState("");
 	const input = useRef<HTMLTextAreaElement>(null);
 	const live = mode === "live" || mode === "local";
-	const selectedModel = chat.model ?? profile.model;
+	const selectedModel = chooseModel(chat.model ?? profile.model);
+	const fxModel = tokenPassSelection(chat.fxModel);
 	const [session] = useState(chat.sessionId);
 	useEffect(() => {
 		if (!focus) return;
@@ -420,7 +423,7 @@ export function Thread({
 			await agent.send(message, {
 				headers: {
 					"x-chalk-model": selectedModel,
-					...(chat.fxModel ? { "x-chalk-fx-model": chat.fxModel } : {}),
+					...(fxModel ? { "x-chalk-fx-model": fxModel } : {}),
 				},
 				clientContext: {
 					focusedLesson: focus
@@ -724,7 +727,7 @@ export function Thread({
 					home={blank}
 					mode={mode}
 					model={selectedModel}
-					fxModel={chat.fxModel}
+					fxModel={fxModel}
 					setFxModel={(fxModel) => update((c) => ({ ...c, fxModel }))}
 					setModel={(next) => {
 						if (chat.model) update((c) => ({ ...c, model: next }));

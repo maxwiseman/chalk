@@ -3,17 +3,22 @@ import {
 	type Lesson,
 	type MaterialCounts,
 	type Model,
+	type previousGlm,
+	type tokenPassModels,
 } from "../../../../agent/lib/planning";
 
 export {
 	chooseFxModel,
+	chooseModel,
 	type Lesson,
 	lessonSchema,
 	type Model,
 	materialCounts,
 	models,
 	openAIModels,
+	previousGlm,
 	tokenPassModels,
+	tokenPassSelection,
 } from "../../../../agent/lib/planning";
 
 export const states: Record<string, string> = {
@@ -112,8 +117,8 @@ export type Entry = {
 export type Chat = Classroom & {
 	id: string;
 	title: string;
-	model?: Model;
-	fxModel?: keyof typeof import("../../../../agent/lib/planning").tokenPassModels;
+	model?: Model | typeof previousGlm;
+	fxModel?: keyof typeof tokenPassModels | typeof previousGlm;
 	entries: Entry[];
 	transcript?: Entry[];
 	sessionId?: string;
@@ -121,7 +126,11 @@ export type Chat = Classroom & {
 	sample?: boolean;
 };
 export type Mode = "preview" | "guest" | "live" | "local";
-export type Profile = { name: string; notes: string; model: Model };
+export type Profile = {
+	name: string;
+	notes: string;
+	model: Model | typeof previousGlm;
+};
 export type Note = { name: string; note: string };
 export type Course = {
 	id: string;

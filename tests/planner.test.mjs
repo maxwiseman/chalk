@@ -9,6 +9,7 @@ import {
 	chooseModel,
 	defaultModel,
 	lessonSchema,
+	models,
 } from "../agent/lib/planning.ts";
 import draft from "../agent/tools/draft_lessons.ts";
 import { minutes, states } from "../apps/web/src/planner/data.ts";
@@ -24,7 +25,9 @@ import {
 
 test("a model request must match an allowlisted gateway ID", () => {
 	assert.equal(chooseModel("openai/gpt-5.4-mini"), "openai/gpt-5.4-mini");
-	assert.equal(chooseModel("zai/glm-5.3"), "zai/glm-5.3");
+	assert.equal(chooseModel("zai/glm-5.4"), "zai/glm-5.4");
+	assert.equal(chooseModel("zai/glm-5.3"), "zai/glm-5.4");
+	assert.equal(Object.hasOwn(models, "zai/glm-5.3"), false);
 	assert.equal(chooseModel("zai/glm-5.3-flash"), "zai/glm-5.3-flash");
 	assert.equal(
 		chooseModel("deepseek/deepseek-v4.1-flash-1214"),
@@ -35,14 +38,18 @@ test("a model request must match an allowlisted gateway ID", () => {
 	}
 });
 
-test("fx accepts a separate Token Pass model and routes text-only planning to vision", () => {
+test("fx follows GLM 5.4 with native vision unless explicitly overridden", () => {
 	const flash = "zai/glm-5.3-flash";
 	const kimi = "moonshotai/kimi-k3.1-pro";
 	assert.equal(chooseModel(kimi), kimi);
 	assert.equal(chooseFxModel(flash, kimi), kimi);
 	assert.equal(chooseFxModel(kimi, undefined), kimi);
 	const deep = "deepseek/deepseek-v4.1-flash-1214";
-	assert.equal(chooseFxModel("zai/glm-5.3", undefined), flash);
+	const glm = "zai/glm-5.4";
+	assert.equal(chooseFxModel(glm, undefined), glm);
+	assert.equal(chooseFxModel("zai/glm-5.3", undefined), glm);
+	assert.equal(chooseFxModel(flash, "zai/glm-5.3"), glm);
+	assert.equal(chooseFxModel(glm, flash), flash);
 	assert.equal(chooseFxModel(deep, flash), flash);
 	assert.equal(chooseFxModel(flash, deep), deep);
 	for (const id of [undefined, "toString", "unlisted", defaultModel]) {

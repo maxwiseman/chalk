@@ -9,7 +9,7 @@ export const openAIModels = {
 // remaining allowance. Gateway handles provider selection and billing.
 export const tokenPassModels = {
 	"moonshotai/kimi-k3.1-pro": "Kimi K3.1 Pro",
-	"zai/glm-5.3": "GLM 5.3",
+	"zai/glm-5.4": "GLM 5.4",
 	"zai/glm-5.3-flash": "GLM 5.3 Flash",
 	"deepseek/deepseek-v4.1-flash-1214": "DeepSeek V4.1 Flash",
 } as const;
@@ -17,17 +17,25 @@ export const models = { ...openAIModels, ...tokenPassModels };
 export type Model = keyof typeof models;
 export const defaultModel: Model = "openai/gpt-6.2-sol";
 
+// Retain historical attribution in saved comparisons, but route new turns
+// from old workspaces and clients to the current model, never the default.
+export const previousGlm = "zai/glm-5.3";
 export function chooseModel(id: unknown): Model {
+	if (id === previousGlm) return "zai/glm-5.4";
 	return typeof id === "string" && Object.hasOwn(models, id)
 		? (id as Model)
 		: defaultModel;
 }
 
-// GLM 5.3 cannot inspect the rendered slides directly. Flash can.
+export function tokenPassSelection(id: unknown) {
+	if (id === previousGlm) return "zai/glm-5.4" as const;
+	return typeof id === "string" && Object.hasOwn(tokenPassModels, id)
+		? (id as keyof typeof tokenPassModels)
+		: undefined;
+}
+
 export function chooseFxModel(planner: unknown, override: unknown): Model {
-	if (typeof override === "string" && Object.hasOwn(tokenPassModels, override))
-		return override as Model;
-	return planner === "zai/glm-5.3" ? "zai/glm-5.3-flash" : chooseModel(planner);
+	return tokenPassSelection(override) ?? chooseModel(planner);
 }
 
 export const lessonSchema = z.object({

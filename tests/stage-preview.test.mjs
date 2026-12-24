@@ -35,7 +35,7 @@ test("the full reference programs have source, working modules and model-facing 
 	const result = await preview.execute(
 		{ target: "gallery" },
 		{
-			session: { auth: {} },
+			session: { auth: { current: { attributes: { model: "zai/glm-5.4" } } } },
 			getSandbox: async () => ({ readBinaryFile: ({ path }) => read(path) }),
 		},
 	);

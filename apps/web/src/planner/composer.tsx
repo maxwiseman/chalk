@@ -74,7 +74,7 @@ export function Composer({
 	home: boolean;
 	mode: Mode;
 	model: Model;
-	fxModel: Chat["fxModel"];
+	fxModel: keyof typeof tokenPassModels | undefined;
 	setFxModel: (value: Chat["fxModel"]) => void;
 	setModel: (model: Model) => void;
 	panel: (panel: Panel) => void;
